@@ -1,0 +1,91 @@
+# Progres implementasi Rancak Trip
+
+Tanggal laporan: 16 November 2026 (Asia/Jakarta). Paket v3 dan instruksi langsung
+pengguna menjadi acuan final; referensi v2.2 tidak mengganti keputusan terbaru.
+
+## Fase 1 — IMPLEMENTED / PARTIAL pada validasi platform
+
+**Source fondasi sudah dibuat dan API berjalan.** Belum dinyatakan siap rilis atau
+selesai build native: Android terblokir akses artifact; iOS belum diuji di Mac.
+Berhenti di fase 1 untuk review pengguna.
+
+| Deliverable | Status | Implementasi / bukti |
+|---|---|---|
+| Monorepo Flutter Android+iOS + Laravel REST | DONE | `apps/mobile`, `services/api`; scaffold platform nyata |
+| PostgreSQL lokal + test DB terpisah | DONE | Compose PostgreSQL 17.12; `rancak_trip`, `rancak_trip_test` |
+| Migrasi awal dan relationship/factories | DONE | user, role/scope, provinsi/wilayah, organisasi/membership, destinasi, kategori, fasilitas, jam buka |
+| Seed deterministik DEMO | DONE | 3 published, 1 draft, 1 pending; 8 role; tidak ada akun/password aplikasi seed |
+| Master seluruh Sumatera Barat | PARTIAL | 19 wilayah (12 kabupaten + 7 kota), kode BPS; snapshot sekunder 2018. `TODO_VERIFY_REGION_DATA` pada `docs/REGION_DATA.md` sebelum rilis |
+| API v1 public + DB health | DONE | health, regions, categories, facilities, list/filter/pagination/detail; `contracts/openapi.json` |
+| Published-only / Maps approval boundary | DONE | draft/pending 404, whitelist resource, Maps pending/unsafe null; media kosong sampai fase 4 |
+| Flutter guest Home/Explore/Detail | DONE | pencarian/filter wilayah/kategori/status, paginasi, status manual+waktu, jam/fasilitas, tombol Maps conditional |
+| Loading/empty/error/retry, tema Indonesia | DONE | Riverpod, Dio, go_router, Material 3, widget test termasuk 360dp |
+| Dashboard mobile semua role | DONE sebagai SHELL | Wisatawan, Pokdarwis, UMKM, Pemandu, CS, Admin Wilayah, Super Admin, Auditor; pratinjau debug berlabel; guest dashboard asli ditolak |
+| RBAC/auth/review/mutasi/audit operasional | NOT STARTED sesuai fase | Tidak ada endpoint mutasi/privat fase 1. Foundation assignment bukan klaim RBAC produksi. Fase 2/3/5 |
+| Build APK Android debug | BLOCKED | Gradle/NDK tersedia; Flutter engine artifacts `storage.googleapis.com` mendapat HTTP 403. Tidak ada APK sukses |
+| Smoke Android emulator/perangkat | BLOCKED | Belum ada APK; `adb devices` tidak mendeteksi perangkat tersambung |
+| Build/test iOS | BLOCKED di Linux | Direktori/config iOS tersedia; memerlukan macOS/Xcode; tidak dijalankan |
+| Panduan run + daftar file + evidence | DONE | `README_RUN.md`, `CHANGED_FILES.md`, `docs/evidence/` |
+
+## Hasil perintah yang benar-benar dijalankan
+
+Toolchain sesi: PHP **8.3.36**, Laravel **12.72.0**, PostgreSQL **17.12**,
+Flutter **3.44.0**, Dart **3.12.0**, melalui container. PHP Composer bootstrap
+awalnya 8.5; pengujian akhir memakai image PHP 8.3 seperti target lockfile.
+
+- `docker build --secret id=cloud_ca,src=/etc/ssl/certs/ca-certificates.crt -t rancak-api:phase1 services/api`: **exit 0**. Apt signature dan TLS tetap aktif; CA mount tidak disimpan di layer image.
+- `composer install --prefer-source --no-interaction` pada working directory API dengan CA read-only: **exit 0**; lockfile terpasang. `--prefer-dist` awal ditolak karena `api.github.com` belum diizinkan; tidak menonaktifkan TLS.
+- `php artisan migrate --seed`: **exit 0**, 4 migration berhasil. Dijalankan ulang: **Nothing to migrate**, seed tetap konsisten. `migrate:fresh` nonlokal tidak dijalankan.
+- `php artisan test`: **32 passed (152 assertions)**, exit 0, PostgreSQL nyata. Bukti `docs/evidence/api-tests.txt`.
+- `vendor/bin/pint --test`: **PASS, 47 files**, exit 0. `composer validate --strict`: **composer.json is valid**, exit 0.
+- `flutter pub get --enforce-lockfile`: **exit 0**.
+- `flutter analyze`: **No issues found**, exit 0.
+- `flutter test --reporter expanded`: **23 passed**, exit 0 (5 unit + 18 widget, termasuk semua shell role dan layar 360dp).
+- `dart format --output=none --set-exit-if-changed lib test test_live`: **15 files, 0 changed**, exit 0.
+- `flutter test test_live/catalog_api_smoke_test.dart --dart-define=API_BASE_URL=http://api:8000/api/v1 --reporter expanded`: **1 passed**, exit 0. Repository Dio nyata membaca regions, categories, list/detail/jam dan filter gabungan melalui Laravel/PostgreSQL. Alias `api` lokal ditambahkan ke NO_PROXY proses test; bukan bypass akses eksternal.
+- Health HTTP: `{"data":{"status":"ok","database":"ok","service":"rancak-trip-api","api_version":"v1"}}`. API dan PostgreSQL masih berjalan lokal via Compose.
+- **8 respons HTTP nyata** (200/404/422) cocok dengan response schema OpenAPI menggunakan Python jsonschema. Ini bukan klaim full OpenAPI linter. Bukti `openapi-response-check.txt`.
+- Replay lengkap calon `install_script`: **exit 0**, menggunakan checkout/dependensi/data yang sudah ada, tidak mereset APP_KEY atau password.
+- `flutter build apk --debug --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1`: **exit 1**. Percobaan awal DNS Java/proxy gagal; setelah proxy dan trust Java diperbaiki, Gradle+NDK berhasil didapat, lalu artifact Flutter diblokir 403. Bukti `docs/evidence/android-build.txt`.
+- iOS build/test, Android smoke perangkat: **UNRUN/BLOCKED**, bukan lulus.
+
+Kegagalan awal analyze/widget test telah diperbaiki: benturan nama Category,
+aturan lint, sinkronisasi scroll dan pemilihan scrollable test. HTTP startup juga
+diperbaiki dengan `serve --no-reload` agar environment Compose diteruskan ke PHP.
+Hasil di atas berasal dari run akhir setelah koreksi, bukan asumsi.
+
+## Konfigurasi lingkungan yang disimpan
+
+Draft environment: **status saved**, `requires_publish=true`:
+- `install_script`: setup API + PostgreSQL, dependency Flutter, mempertahankan secret
+  lokal dan checkout yang sudah ada; sudah diuji replay.
+- `start_skill`: startup service, tool container, readiness HTTP, test command,
+  batas fase dan batas platform; proses harus restart pada tugas berikutnya.
+- Allowlist custom ditambah `api.github.com` (Composer dist) dan
+  `storage.googleapis.com` (Flutter artifacts). Preset package managers dipertahankan.
+
+**Draft belum diterapkan/dipublikasikan.** Review dan simpan perubahan di environment
+settings, lalu publish lingkungan melalui UI. Penambahan domain belum membuktikan
+build Android berhasil; ulangi build setelah perubahan akses benar-benar diterapkan.
+Tidak ada deploy, pengiriman pesan, atau API berbayar. Tidak ada nilai secret dalam
+repo; `.env`, vendor, build, cache dan local.properties diabaikan Git.
+
+## Pekerjaan tertunda / batas review
+
+1. Terapkan akses `storage.googleapis.com`, ulangi build Android, lalu uji pada
+   emulator/perangkat. Jangan mengklaim APK siap sebelum perintah benar-benar lulus.
+2. Build/run iOS di Mac/Xcode; signing dan kesiapan store masih fase rilis.
+3. Verifikasi master wilayah dengan sumber resmi terkini sebelum data produksi.
+4. Review fase 1 menggunakan command di `README_RUN.md`. CRUD input Admin, login,
+   role switching, scoped authorization, status update+history+audit, approval dan
+   media tidak dipaksakan masuk fase ini; implementasi mengikuti fase berikutnya.
+
+## Fase selanjutnya
+
+- **Fase 2:** NOT STARTED.
+- **Fase 3:** NOT STARTED.
+- **Fase 4:** NOT STARTED.
+- **Fase 5:** NOT STARTED.
+- **Fase 6:** NOT STARTED.
+
+Tidak melanjutkan fase berikutnya tanpa persetujuan pengguna.

@@ -1,0 +1,3 @@
+00:00 +0: loading /workspace/Rancak_trip/apps/mobile/test_live/catalog_api_smoke_test.dart
+00:00 +0: Dio repository reads real PostgreSQL catalog through Laravel HTTP API
+00:00 +1: All tests passed!

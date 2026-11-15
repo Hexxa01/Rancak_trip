@@ -1,0 +1,234 @@
+# Daftar file fase 1
+
+Repository awal kosong; seluruh file berikut baru dibuat/diimpor. Tidak ada file
+tracked lama yang ditimpa. Dependency vendor, secret .env, build dan cache tidak
+termasuk daftar Git. Referensi sumber ZIP dipertahankan; PROGRESS.md diperbarui.
+
+## Paket instruksi/referensi yang diimpor (29)
+
+- `AGENTS.md`
+- `CHECKLIST_PENERIMAAN.md`
+- `PROMPT_PERTAMA_CODEX.md`
+- `README_MULAI_DI_SINI.md`
+- `contracts/examples.json`
+- `docs/01_PRD.md`
+- `docs/02_ARCHITECTURE.md`
+- `docs/03_DATABASE.md`
+- `docs/04_API.md`
+- `docs/05_SECURITY_QA.md`
+- `docs/06_UX_ROLE.md`
+- `docs/07_OPEN_DECISIONS.md`
+- `docs/08_PHASES.md`
+- `modules/01_PUBLIC_KATALOG.md`
+- `modules/02_AUTH_WISATAWAN.md`
+- `modules/03_POKDARWIS.md`
+- `modules/04_MEDIA.md`
+- `modules/05_UMKM_PEMANDU.md`
+- `modules/06_CS_ULASAN_ADMIN.md`
+- `prompts/01_FONDASI_RUNNABLE.md`
+- `prompts/02_AUTH_WISATAWAN.md`
+- `prompts/03_POKDARWIS_MAPS_STATUS.md`
+- `prompts/04_MEDIA_UMKM_PEMANDU.md`
+- `prompts/05_INTERAKSI_ADMIN.md`
+- `prompts/06_QA_RELEASE.md`
+- `reference/Flowchart_11_Diagram.pdf`
+- `reference/Flowchart_11_Diagram_Editable.drawio`
+- `reference/Laporan_Rancak_Trip_v2_2.docx`
+- `reference/licenses/region-data-ODbL-1.0.md`
+
+## Aplikasi Flutter Android+iOS (80)
+
+- `apps/mobile/.gitignore`
+- `apps/mobile/.metadata`
+- `apps/mobile/README.md`
+- `apps/mobile/analysis_options.yaml`
+- `apps/mobile/android/.gitignore`
+- `apps/mobile/android/app/build.gradle.kts`
+- `apps/mobile/android/app/src/debug/AndroidManifest.xml`
+- `apps/mobile/android/app/src/main/AndroidManifest.xml`
+- `apps/mobile/android/app/src/main/kotlin/id/rancaktrip/rancak_trip/MainActivity.kt`
+- `apps/mobile/android/app/src/main/res/drawable-v21/launch_background.xml`
+- `apps/mobile/android/app/src/main/res/drawable/launch_background.xml`
+- `apps/mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png`
+- `apps/mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.png`
+- `apps/mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png`
+- `apps/mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png`
+- `apps/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png`
+- `apps/mobile/android/app/src/main/res/values-night/styles.xml`
+- `apps/mobile/android/app/src/main/res/values/styles.xml`
+- `apps/mobile/android/app/src/profile/AndroidManifest.xml`
+- `apps/mobile/android/build.gradle.kts`
+- `apps/mobile/android/gradle.properties`
+- `apps/mobile/android/gradle/wrapper/gradle-wrapper.properties`
+- `apps/mobile/android/settings.gradle.kts`
+- `apps/mobile/ios/.gitignore`
+- `apps/mobile/ios/Flutter/AppFrameworkInfo.plist`
+- `apps/mobile/ios/Flutter/Debug.xcconfig`
+- `apps/mobile/ios/Flutter/Release.xcconfig`
+- `apps/mobile/ios/Runner.xcodeproj/project.pbxproj`
+- `apps/mobile/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata`
+- `apps/mobile/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist`
+- `apps/mobile/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings`
+- `apps/mobile/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme`
+- `apps/mobile/ios/Runner.xcworkspace/contents.xcworkspacedata`
+- `apps/mobile/ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist`
+- `apps/mobile/ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings`
+- `apps/mobile/ios/Runner/AppDelegate.swift`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json`
+- `apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png`
+- `apps/mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md`
+- `apps/mobile/ios/Runner/Base.lproj/LaunchScreen.storyboard`
+- `apps/mobile/ios/Runner/Base.lproj/Main.storyboard`
+- `apps/mobile/ios/Runner/Info.plist`
+- `apps/mobile/ios/Runner/Runner-Bridging-Header.h`
+- `apps/mobile/ios/Runner/SceneDelegate.swift`
+- `apps/mobile/ios/RunnerTests/RunnerTests.swift`
+- `apps/mobile/lib/app.dart`
+- `apps/mobile/lib/features/destinations/data/catalog_repository.dart`
+- `apps/mobile/lib/features/destinations/domain/catalog.dart`
+- `apps/mobile/lib/features/destinations/presentation/detail_screen.dart`
+- `apps/mobile/lib/features/destinations/presentation/explore_screen.dart`
+- `apps/mobile/lib/features/destinations/presentation/home_screen.dart`
+- `apps/mobile/lib/features/destinations/presentation/status_panel.dart`
+- `apps/mobile/lib/features/roles/domain/app_role.dart`
+- `apps/mobile/lib/features/roles/presentation/dashboard_screen.dart`
+- `apps/mobile/lib/main.dart`
+- `apps/mobile/lib/shared/async_panel.dart`
+- `apps/mobile/pubspec.lock`
+- `apps/mobile/pubspec.yaml`
+- `apps/mobile/test/catalog_domain_test.dart`
+- `apps/mobile/test/catalog_widget_test.dart`
+- `apps/mobile/test/support/fake_catalog.dart`
+- `apps/mobile/test_live/catalog_api_smoke_test.dart`
+
+## Laravel API (77)
+
+- `services/api/.dockerignore`
+- `services/api/.editorconfig`
+- `services/api/.env.example`
+- `services/api/.gitattributes`
+- `services/api/.gitignore`
+- `services/api/Dockerfile`
+- `services/api/README.md`
+- `services/api/app/Http/Controllers/Api/V1/CatalogController.php`
+- `services/api/app/Http/Controllers/Controller.php`
+- `services/api/app/Http/Requests/DestinationIndexRequest.php`
+- `services/api/app/Http/Resources/DestinationResource.php`
+- `services/api/app/Http/Resources/RegionResource.php`
+- `services/api/app/Models/Category.php`
+- `services/api/app/Models/Destination.php`
+- `services/api/app/Models/Facility.php`
+- `services/api/app/Models/OpeningHour.php`
+- `services/api/app/Models/Organization.php`
+- `services/api/app/Models/Province.php`
+- `services/api/app/Models/Region.php`
+- `services/api/app/Models/Role.php`
+- `services/api/app/Models/User.php`
+- `services/api/app/Providers/AppServiceProvider.php`
+- `services/api/app/Support/GoogleMapsUrl.php`
+- `services/api/artisan`
+- `services/api/bootstrap/app.php`
+- `services/api/bootstrap/cache/.gitignore`
+- `services/api/bootstrap/providers.php`
+- `services/api/composer.json`
+- `services/api/composer.lock`
+- `services/api/config/app.php`
+- `services/api/config/auth.php`
+- `services/api/config/cache.php`
+- `services/api/config/database.php`
+- `services/api/config/filesystems.php`
+- `services/api/config/logging.php`
+- `services/api/config/mail.php`
+- `services/api/config/queue.php`
+- `services/api/config/services.php`
+- `services/api/config/session.php`
+- `services/api/database/.gitignore`
+- `services/api/database/data/sumatera_barat_regions.json`
+- `services/api/database/factories/CategoryFactory.php`
+- `services/api/database/factories/DestinationFactory.php`
+- `services/api/database/factories/FacilityFactory.php`
+- `services/api/database/factories/OrganizationFactory.php`
+- `services/api/database/factories/ProvinceFactory.php`
+- `services/api/database/factories/RegionFactory.php`
+- `services/api/database/factories/UserFactory.php`
+- `services/api/database/migrations/0001_01_01_000000_create_users_table.php`
+- `services/api/database/migrations/0001_01_01_000001_create_cache_table.php`
+- `services/api/database/migrations/0001_01_01_000002_create_jobs_table.php`
+- `services/api/database/migrations/2026_11_16_000001_create_catalog_foundation.php`
+- `services/api/database/seeders/DatabaseSeeder.php`
+- `services/api/phpunit.xml`
+- `services/api/public/.htaccess`
+- `services/api/public/favicon.ico`
+- `services/api/public/index.php`
+- `services/api/public/robots.txt`
+- `services/api/resources/css/app.css`
+- `services/api/resources/js/app.js`
+- `services/api/resources/js/bootstrap.js`
+- `services/api/routes/api.php`
+- `services/api/routes/console.php`
+- `services/api/routes/web.php`
+- `services/api/storage/app/.gitignore`
+- `services/api/storage/app/private/.gitignore`
+- `services/api/storage/app/public/.gitignore`
+- `services/api/storage/framework/.gitignore`
+- `services/api/storage/framework/cache/.gitignore`
+- `services/api/storage/framework/cache/data/.gitignore`
+- `services/api/storage/framework/sessions/.gitignore`
+- `services/api/storage/framework/testing/.gitignore`
+- `services/api/storage/framework/views/.gitignore`
+- `services/api/storage/logs/.gitignore`
+- `services/api/tests/Feature/PublicCatalogTest.php`
+- `services/api/tests/TestCase.php`
+- `services/api/tests/Unit/GoogleMapsUrlTest.php`
+
+## Kontrak dan dokumentasi implementasi (17)
+
+- `contracts/openapi.json`
+- `docs/ARCHITECTURE_DECISIONS_IMPLEMENTED.md`
+- `docs/REGION_DATA.md`
+- `docs/evidence/README.md`
+- `docs/evidence/android-build.txt`
+- `docs/evidence/api-tests.txt`
+- `docs/evidence/composer-validate.txt`
+- `docs/evidence/flutter-checks.txt`
+- `docs/evidence/flutter-live-api.txt`
+- `docs/evidence/flutter-version.txt`
+- `docs/evidence/http-smoke.json`
+- `docs/evidence/install-replay.txt`
+- `docs/evidence/migrations-initial.txt`
+- `docs/evidence/migrations-repeat.txt`
+- `docs/evidence/openapi-response-check.txt`
+- `docs/evidence/php-style.txt`
+- `docs/evidence/php-version.txt`
+
+## Root / lingkungan / laporan (8)
+
+- `.gitattributes`
+- `.gitignore`
+- `CHANGED_FILES.md`
+- `IMPLEMENTATION_PLAN.md`
+- `PROGRESS.md`
+- `README_RUN.md`
+- `compose.yaml`
+- `scripts/init-test-db.sql`
+
+Total: **211 file** implementasi/paket yang ditambahkan. `README.md` dari
+commit awal GitHub dipertahankan tanpa perubahan.

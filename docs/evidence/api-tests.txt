@@ -1,0 +1,39 @@
+
+   PASS  Tests\Unit\GoogleMapsUrlTest
+  ✓ exact https allowlist with data set #0
+  ✓ exact https allowlist with data set #1
+  ✓ exact https allowlist with data set #2
+  ✓ exact https allowlist with data set #3
+  ✓ exact https allowlist with data set #4
+  ✓ exact https allowlist with data set #5
+  ✓ exact https allowlist with data set #6
+  ✓ exact https allowlist with data set #7
+  ✓ exact https allowlist with data set #8
+  ✓ exact https allowlist with data set #9
+  ✓ exact https allowlist with data set #10
+  ✓ exact https allowlist with data set #11
+  ✓ exact https allowlist with data set #12
+  ✓ exact https allowlist with data set #13
+  ✓ exact https allowlist with data set #14
+  ✓ exact https allowlist with data set #15
+  ✓ exact https allowlist with data set #16
+  ✓ exact https allowlist with data set #17
+
+   PASS  Tests\Feature\PublicCatalogTest
+  ✓ health checks real postgresql                                        0.75s
+  ✓ health failure is actionable without connection details              0.02s
+  ✓ all sumbar regions and master data are available                     0.03s
+  ✓ public catalog only lists published demo content                     0.03s
+  ✓ detail includes manual status hours facilities and no unapproved me… 0.04s
+  ✓ nonpublic and missing details are indistinguishable                  0.06s
+  ✓ search region category status filters work together                  0.03s
+  ✓ search wildcards and sql are literal                                 0.03s
+  ✓ pagination is bounded stable and preserves filters                   0.03s
+  ✓ bad filters always return json validation errors                     0.03s
+  ✓ maps need approval and pass allowlist even in published record       0.04s
+  ✓ seed is repeatable and does not create credentials                   0.08s
+  ✓ database enforces reason for nonopen status                          0.03s
+  ✓ catalog exposes no write endpoints                                   0.02s
+
+  Tests:    32 passed (152 assertions)
+  Duration: 1.26s

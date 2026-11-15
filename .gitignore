@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+**/vendor/
+**/node_modules/
+**/.dart_tool/
+**/build/
+**/coverage/
+**/.phpunit.cache/
+**/.phpunit.result.cache
+**/local.properties
+**/key.properties
+*.jks
+*.keystore
+.DS_Store
+.idea/
+.vscode/

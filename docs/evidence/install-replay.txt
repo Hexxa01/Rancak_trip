@@ -1,0 +1,89 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.08kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/php:8.3-cli-bookworm@sha256:232331112d3a7c5b98edeeddc3b85f610172f99352c0635fe6b3e166e47062cb
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/composer:2@sha256:ca11f643d7791ebdd90a34fc20caf11380d434007ae539a9ea75cd9212e13dca
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 72B done
+#6 DONE 0.0s
+
+#7 [stage-1 1/4] FROM docker.io/library/php:8.3-cli-bookworm@sha256:232331112d3a7c5b98edeeddc3b85f610172f99352c0635fe6b3e166e47062cb
+#7 DONE 0.0s
+
+#8 [composer 1/1] FROM docker.io/library/composer:2@sha256:ca11f643d7791ebdd90a34fc20caf11380d434007ae539a9ea75cd9212e13dca
+#8 DONE 0.0s
+
+#9 [stage-1 3/4] COPY --from=composer /usr/bin/composer /usr/local/bin/composer
+#9 CACHED
+
+#10 [stage-1 2/4] RUN --mount=type=secret,id=cloud_ca,mode=0444     if [ -f /run/secrets/cloud_ca ]; then printf 'Acquire::https::CaInfo "/run/secrets/cloud_ca";\n' > /etc/apt/apt.conf.d/99cloud-ca; fi;     sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources &&     apt-get update && apt-get install -y --no-install-recommends git unzip libpq-dev libonig-dev libxml2-dev libzip-dev &&     docker-php-ext-install -j2 pdo_pgsql mbstring dom xml xmlwriter zip &&     rm -rf /var/lib/apt/lists/* && rm -f /etc/apt/apt.conf.d/99cloud-ca
+#10 CACHED
+
+#11 [stage-1 4/4] WORKDIR /app
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 writing image sha256:805b70f45b4b41c3f60732ce1114e702efa7795c136b2da581a05c21969574ea done
+#12 naming to docker.io/library/rancak-api:phase1 done
+#12 DONE 0.0s
+ Container rancak_trip-db-1  Running
+ Container rancak_trip-db-1  Waiting
+ Container rancak_trip-db-1  Healthy
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Cannot create cache directory /.composer/cache/repo/https---repo.packagist.org/, or directory is not writable. Proceeding without cache. See also cache-read-only config if your filesystem is read-only.
+Nothing to install, update or remove
+Generating optimized autoload files
+> Illuminate\Foundation\ComposerScripts::postAutoloadDump
+> @php artisan package:discover --ansi
+
+   INFO  Discovering packages.
+
+  laravel/pail .......................................................... DONE
+  laravel/sail .......................................................... DONE
+  laravel/tinker ........................................................ DONE
+  nesbot/carbon ......................................................... DONE
+  nunomaduro/collision .................................................. DONE
+  nunomaduro/termwind ................................................... DONE
+
+82 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+
+   INFO  Nothing to migrate.
+
+   INFO  Seeding database.
+
+Analytics reporting disabled.
+
+You may need to restart any open editors for them to read new settings.
+Resolving dependencies...
+Downloading packages...
+  clock 1.1.2 (1.1.3 available)
+  cupertino_ui 1.0.2 (1.1.6 available)
+  go_router 16.3.0 (18.1.4 available)
+  intl 0.20.2 (0.20.3 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.2.0 (1.11.0 available)
+  meta 1.18.0 (1.19.0 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  test_api 0.7.11 (0.7.15 available)
+  vector_math 2.2.0 (2.4.4 available)
+  web 1.1.1 (1.1.2 available)
+Got dependencies!
+12 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.

@@ -1,0 +1,97 @@
+[
+  {
+    "regency_code": "1301",
+    "name": "Kabupaten Kepulauan Mentawai",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1302",
+    "name": "Kabupaten Pesisir Selatan",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1303",
+    "name": "Kabupaten Solok",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1304",
+    "name": "Kabupaten Sijunjung",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1305",
+    "name": "Kabupaten Tanah Datar",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1306",
+    "name": "Kabupaten Padang Pariaman",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1307",
+    "name": "Kabupaten Agam",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1308",
+    "name": "Kabupaten Lima Puluh Kota",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1309",
+    "name": "Kabupaten Pasaman",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1310",
+    "name": "Kabupaten Solok Selatan",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1311",
+    "name": "Kabupaten Dharmasraya",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1312",
+    "name": "Kabupaten Pasaman Barat",
+    "type": "REGENCY"
+  },
+  {
+    "regency_code": "1371",
+    "name": "Kota Padang",
+    "type": "CITY"
+  },
+  {
+    "regency_code": "1372",
+    "name": "Kota Solok",
+    "type": "CITY"
+  },
+  {
+    "regency_code": "1373",
+    "name": "Kota Sawahlunto",
+    "type": "CITY"
+  },
+  {
+    "regency_code": "1374",
+    "name": "Kota Padang Panjang",
+    "type": "CITY"
+  },
+  {
+    "regency_code": "1375",
+    "name": "Kota Bukittinggi",
+    "type": "CITY"
+  },
+  {
+    "regency_code": "1376",
+    "name": "Kota Payakumbuh",
+    "type": "CITY"
+  },
+  {
+    "regency_code": "1377",
+    "name": "Kota Pariaman",
+    "type": "CITY"
+  }
+]

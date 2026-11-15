@@ -1,0 +1,29 @@
+Formatted 15 files (0 changed) in 0.14 seconds.
+Analyzing mobile...
+No issues found! (ran in 15.2s)
+00:00 +0: loading /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart
+00:00 +0: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: guest home explains DEMO and navigates to catalog
+00:00 +1: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: guest home explains DEMO and navigates to catalog
+00:00 +2: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: guest home explains DEMO and navigates to catalog
+00:00 +3: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: guest home explains DEMO and navigates to catalog
+00:00 +4: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: guest home explains DEMO and navigates to catalog
+00:00 +5: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: guest home explains DEMO and navigates to catalog
+00:02 +6: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: catalog exposes loading state
+00:02 +7: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: catalog empty state explains how to recover
+00:02 +8: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: catalog error supports an actual retry
+00:02 +9: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: search submits API filter and pagination requests next page
+00:03 +10: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: detail shows manual timestamp and hides missing Maps
+00:03 +11: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: detail offers approved allowlisted Maps button
+00:03 +12: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: detail hides unsafe Maps and reports missing content
+00:03 +13: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: guest cannot navigate to privileged dashboard
+00:03 +14: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: catalog remains usable on a 360dp mobile screen
+00:03 +15: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: Wisatawan mobile shell is explicitly preview only
+00:03 +16: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: Pokdarwis mobile shell is explicitly preview only
+00:03 +17: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: Mitra UMKM mobile shell is explicitly preview only
+00:03 +18: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: Pemandu Wisata mobile shell is explicitly preview only
+00:04 +19: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: Operator CS mobile shell is explicitly preview only
+00:04 +20: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: Admin Wilayah mobile shell is explicitly preview only
+00:04 +21: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: Super Admin mobile shell is explicitly preview only
+00:04 +22: /workspace/Rancak_trip/apps/mobile/test/catalog_widget_test.dart: Auditor mobile shell is explicitly preview only
+00:04 +23: All tests passed!
+Formatted 15 files (0 changed) in 0.10 seconds.

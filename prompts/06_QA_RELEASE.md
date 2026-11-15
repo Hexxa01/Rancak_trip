@@ -1,0 +1,2 @@
+# FASE 6 — hardening & release preparation
+Run end-to-end smoke all roles on Android; verify iOS build on macOS when available (otherwise explicit BLOCKED). Accessibility, slow network, privacy, rate limits, pagination, audit, backups, upload security, build/release instructions and beta checklist. Fix defects. No store deployment or secrets without approval. Update PROGRESS.md with evidence, blockers, final manual UAT.

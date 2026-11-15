@@ -1,0 +1,50 @@
+{
+  "destination_list": {
+    "data": [
+      {
+        "id": "demo-001",
+        "name": "[DEMO] Destinasi Contoh",
+        "is_demo": true,
+        "publication_status": "PUBLISHED",
+        "region": {
+          "name": "[DEMO] Wilayah Contoh"
+        },
+        "operation_status": "OPEN",
+        "status_updated_at": "2026-11-16T00:00:00Z",
+        "status_source": "MANUAL_BY_MANAGER"
+      }
+    ],
+    "meta": {
+      "current_page": 1,
+      "total": 1
+    }
+  },
+  "destination_detail": {
+    "data": {
+      "id": "demo-001",
+      "name": "[DEMO] Destinasi Contoh",
+      "is_demo": true,
+      "google_maps_url": null,
+      "media": [],
+      "operation_status": "TEMPORARILY_CLOSED",
+      "status_reason": "[DEMO] Perbaikan akses",
+      "estimated_reopen_at": null,
+      "status_updated_at": "2026-11-16T00:00:00Z",
+      "status_source": "MANUAL_BY_MANAGER"
+    }
+  },
+  "status_update_request": {
+    "operation_status": "UNDER_MAINTENANCE",
+    "status_reason": "[DEMO] Perbaikan fasilitas",
+    "estimated_reopen_at": null
+  },
+  "error": {
+    "message": "Data tidak valid",
+    "code": "VALIDATION_ERROR",
+    "errors": {
+      "google_maps_url": [
+        "URL Google Maps tidak sah"
+      ]
+    }
+  }
+}

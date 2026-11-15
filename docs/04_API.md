@@ -1,0 +1,34 @@
+# REST API contract — baseline `/api/v1`
+
+JSON: `{ "data": ..., "meta": ..., "message": ... }` untuk sukses, `{ "message": "...", "errors": {"field":["..."]}, "code":"..." }` error. HTTP 401 unauth, 403 forbidden, 404 no scope/leak resource, 422 validation, 409 conflict. Semua mutasi menggunakan access token dan validasi policy.
+
+## Public
+- GET `/regions` (kabupaten/kota seluruh Sumbar); GET `/categories` dan `/facilities`.
+- GET `/destinations?search=&region_id=&category=&status=&page=` hanya published; GET `/destinations/{id}` detail approved; GET `/destinations/{id}/media` approved; GET `/umkm`, `/umkm/{id}`, `/guides`, `/guides/{id}`.
+- Read status mengembalikan `operation_status`, `status_reason`, `estimated_reopen_at`, `status_updated_at`, `status_source: "MANUAL_BY_MANAGER"`.
+
+## Auth dan wisatawan
+- POST `/auth/register`, POST `/auth/login`, POST `/auth/logout`, GET `/auth/me`, POST `/auth/forgot-password` (dev mail log sink), POST `/auth/reset-password`, POST `/auth/select-role`.
+- GET/POST/DELETE `/me/favorites`; GET/POST/PATCH/DELETE `/me/itineraries` dan child days/items; POST `/reviews`, GET `/destinations/{id}/reviews`, POST `/reports`, GET/POST `/support/cases`, GET/POST `/support/cases/{id}/messages`.
+
+## Mitra/Pokdarwis
+- POST `/partners/applications`, GET `/partners/me`.
+- GET/POST `/partners/destinations`, GET/PATCH `/partners/destinations/{id}`, POST `/partners/destinations/{id}/submit`.
+- PATCH `/partners/destinations/{id}/operation-status` -> immediate persist+history+audit, reason mandatory for non-open.
+- PUT `/partners/destinations/{id}/maps` -> pending approval for published destination, support draft; frontend sanitizes but backend final validation.
+- POST `/partners/destinations/{id}/media` -> pending_review; DELETE `/partners/destinations/{id}/media/{mediaId}` -> archive/tombstone with permission; PATCH `/partners/destinations/{id}/media/{mediaId}` metadata/order.
+- CRUD `/partners/umkm/catalog`, `/partners/guides/services` own tenant; publish approval if content-important.
+
+## Admin mobile
+- GET `/admin/dashboard`, `/admin/approvals`, POST `/admin/approvals/{id}/approve`, POST `/admin/approvals/{id}/reject`; CRUD `/admin/regions` restricted Super Admin or safe-read; GET `/admin/reports`, PATCH `/admin/reports/{id}`; GET `/admin/users` and role grants restricted.
+- GET `/cs/cases`, PATCH `/cs/cases/{id}`, POST `/cs/cases/{id}/messages`.
+- GET `/audit/logs` for auditor/super admin restricted; no mutations for auditor.
+
+## Security contracts
+- Validate tenant and region authorization using server-side resource lookups and policies; do not trust region/tenant from client.
+- Google Maps URL allowlist exact HTTPS hosts/path; no arbitrary URL fetch from backend. Short links may remain opaque but link handling must not follow redirects server-side without SSRF protection.
+- File upload images/videos: MIME sniff, max byte length, duration server-side; content security review; upload storage private until approved/public delivery.
+- Pagination max page size (e.g. 50), rate limit login/upload/reports, API errors localized where practical.
+
+## Examples
+Lihat `contracts/examples.json` untuk JSON response target; Codex membuat OpenAPI lengkap untuk endpoint yang benar-benar diimplementasikan dan mengembangkannya per fase.

@@ -1,0 +1,9 @@
+PASS 200 /health matches declared OpenAPI response schema
+PASS 200 /regions matches declared OpenAPI response schema
+PASS 200 /categories matches declared OpenAPI response schema
+PASS 200 /facilities matches declared OpenAPI response schema
+PASS 200 /destinations matches declared OpenAPI response schema
+PASS 200 /destinations/1 matches declared OpenAPI response schema
+PASS 404 /destinations/999999 matches declared OpenAPI response schema
+PASS 422 /destinations?per_page=51 matches declared OpenAPI response schema
+8 live HTTP response/schema checks passed; this is not full OpenAPI-document linting.

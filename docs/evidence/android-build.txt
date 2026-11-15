@@ -1,0 +1,93 @@
+Running Gradle task 'assembleDebug'...                          [Java uses inherited proxy and system + session CA truststore; local connection details omitted.]
+
+Checking the license for package NDK (Side by side) 28.2.13676358 in /opt/android-sdk-linux/licenses
+License for package NDK (Side by side) 28.2.13676358 accepted.
+Preparing "Install NDK (Side by side) 28.2.13676358 v.28.2.13676358".
+"Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" ready.
+Installing NDK (Side by side) 28.2.13676358 in /opt/android-sdk-linux/ndk/28.2.13676358
+"Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" complete.
+"Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" finished.
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:mergeDebugAssets'.
+> Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+   > Could not resolve io.flutter:armeabi_v7a_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+     Required by:
+         project ':app'
+      > Could not resolve io.flutter:armeabi_v7a_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+         > Could not get resource 'https://storage.googleapis.com/download.flutter.io/io/flutter/armeabi_v7a_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/armeabi_v7a_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'.
+            > Could not GET 'https://storage.googleapis.com/download.flutter.io/io/flutter/armeabi_v7a_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/armeabi_v7a_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'. Received status code 403 from server: Forbidden
+   > Could not resolve io.flutter:arm64_v8a_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+     Required by:
+         project ':app'
+      > Could not resolve io.flutter:arm64_v8a_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+         > Could not get resource 'https://storage.googleapis.com/download.flutter.io/io/flutter/arm64_v8a_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/arm64_v8a_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'.
+            > Could not GET 'https://storage.googleapis.com/download.flutter.io/io/flutter/arm64_v8a_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/arm64_v8a_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'. Received status code 403 from server: Forbidden
+   > Could not resolve io.flutter:x86_64_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+     Required by:
+         project ':app'
+      > Could not resolve io.flutter:x86_64_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+         > Could not get resource 'https://storage.googleapis.com/download.flutter.io/io/flutter/x86_64_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/x86_64_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'.
+            > Could not GET 'https://storage.googleapis.com/download.flutter.io/io/flutter/x86_64_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/x86_64_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'. Received status code 403 from server: Forbidden
+   > Could not resolve io.flutter:flutter_embedding_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+     Required by:
+         project ':app' > project :url_launcher_android
+      > Could not resolve io.flutter:flutter_embedding_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+         > Could not get resource 'https://storage.googleapis.com/download.flutter.io/io/flutter/flutter_embedding_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/flutter_embedding_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'.
+            > Could not GET 'https://storage.googleapis.com/download.flutter.io/io/flutter/flutter_embedding_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/flutter_embedding_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'. Received status code 403 from server: Forbidden
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (Powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3m 41s
+Running Gradle task 'assembleDebug'...                            222.4s
+[!] Gradle threw an error while downloading artifacts from the network.
+Retrying Gradle Build: #1, wait time: 100ms
+Running Gradle task 'assembleDebug'...
+[Java uses inherited proxy and system + session CA truststore; local connection details omitted.]
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:mergeDebugAssets'.
+> Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+   > Could not resolve io.flutter:armeabi_v7a_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+     Required by:
+         project ':app'
+      > Could not resolve io.flutter:armeabi_v7a_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+         > Could not get resource 'https://storage.googleapis.com/download.flutter.io/io/flutter/armeabi_v7a_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/armeabi_v7a_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'.
+            > Could not GET 'https://storage.googleapis.com/download.flutter.io/io/flutter/armeabi_v7a_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/armeabi_v7a_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'. Received status code 403 from server: Forbidden
+   > Could not resolve io.flutter:arm64_v8a_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+     Required by:
+         project ':app'
+      > Could not resolve io.flutter:arm64_v8a_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+         > Could not get resource 'https://storage.googleapis.com/download.flutter.io/io/flutter/arm64_v8a_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/arm64_v8a_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'.
+            > Could not GET 'https://storage.googleapis.com/download.flutter.io/io/flutter/arm64_v8a_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/arm64_v8a_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'. Received status code 403 from server: Forbidden
+   > Could not resolve io.flutter:x86_64_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+     Required by:
+         project ':app'
+      > Could not resolve io.flutter:x86_64_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+         > Could not get resource 'https://storage.googleapis.com/download.flutter.io/io/flutter/x86_64_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/x86_64_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'.
+            > Could not GET 'https://storage.googleapis.com/download.flutter.io/io/flutter/x86_64_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/x86_64_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'. Received status code 403 from server: Forbidden
+   > Could not resolve io.flutter:flutter_embedding_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+     Required by:
+         project ':app' > project :url_launcher_android
+      > Could not resolve io.flutter:flutter_embedding_debug:1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.
+         > Could not get resource 'https://storage.googleapis.com/download.flutter.io/io/flutter/flutter_embedding_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/flutter_embedding_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'.
+            > Could not GET 'https://storage.googleapis.com/download.flutter.io/io/flutter/flutter_embedding_debug/1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362/flutter_embedding_debug-1.0.0-4c525dac5ebe5971c5708ef73558ed8edcf4a362.pom'. Received status code 403 from server: Forbidden
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (Powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 6s
+Running Gradle task 'assembleDebug'...                              6.3s
+[!] Gradle threw an error while downloading artifacts from the network.
+Gradle task assembleDebug failed with exit code 1

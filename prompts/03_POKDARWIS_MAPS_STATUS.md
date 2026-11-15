@@ -1,0 +1,2 @@
+# FASE 3 — Pokdarwis + mobile admin approval + Maps + manual status
+Implement partner onboarding/approval, organization memberships, destinations CRUD scoped, change request versions, Maps URL validation/pending approval, operational status immediate history+audit. Flutter Pokdarwis mobile forms/screens and Flutter Admin Wilayah review queues. Test tenant/region isolation and status/URL positives/negatives; pending changes keep last approved visible. Update PROGRESS.md and stop.

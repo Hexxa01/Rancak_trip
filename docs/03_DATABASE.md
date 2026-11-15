@@ -1,0 +1,37 @@
+# Data model / migrations baseline
+
+Semua tabel memiliki PK (UUID atau bigint konsisten), created_at/updated_at, indeks FK. DB PostgreSQL. `deleted_at` hanya jika dibutuhkan. Gunakan migrations Laravel + factories/test fixtures.
+
+|Tabel|Kolom utama|Catatan|
+|---|---|---|
+|users|id, name, email(unique), password, is_active|Autentikasi|
+|roles, user_roles|user_id, role_code, organization_id nullable, region_id nullable|Pemilihan role aktif; izin scoped|
+|regions|id, province_code, regency_code, name, type|Sumatera Barat seluruh kab/kota|
+|organizations|id, type(POKDARWIS/UMKM/GUIDE), name, region_id, verification_status|Tenant|
+|organization_members|organization_id, user_id, membership_role|Membership|
+|verification_requests|id, organization_id, status, submitted_at, decision_by, decision_reason|Approval mitra|
+|destinations|id, organization_id, region_id, name, slug, summary, description, address, lat nullable, lng nullable, google_maps_url nullable, operation_status, status_reason, estimated_reopen_at nullable, status_updated_at, status_updated_by, publication_status, is_demo|Penting: approved published Maps dan content revisions terpisah|
+|destination_change_requests|id, destination_id, requested_by, payload_json, status, reviewed_by, reason, reviewed_at|Draft versi baru; jangan overwrite versi approved|
+|destination_media|id, destination_id, type(PHOTO/VIDEO), category(COVER/ATMOSPHERE/FACILITY/SHORT_VIDEO), storage_key, thumbnail_key nullable, caption, alt_text, sort_order, approval_status, is_current, created_by|Only approved displayed; persetujuan album baru|
+|operation_status_history|id, destination_id, old_status, new_status, reason, estimated_reopen_at, changed_by, changed_at|Append-only/audit|
+|opening_hours|id, destination_id, weekday, opens_at, closes_at, is_closed|Berbeda dari operation_status|
+|facilities, destination_facilities|id, name; destination_id, facility_id|Master dan pivot|
+|favorites|user_id, destination_id, created_at|Unique per user/destination|
+|itineraries|id, user_id, name, start_date nullable, end_date nullable, note, share_token nullable|Private default|
+|itinerary_days, itinerary_items|itinerary_id, day_index; day_id, destination_id, order_index, notes|Multi-day|
+|umkm_profiles, catalog_items|organization_id, description, contact_public; title, description, price_info nullable, is_demo|Informasi saja, no shopping cart|
+|guide_profiles, guide_services|organization_id, bio, languages, area; name, description, price_info nullable|Informasi saja|
+|reviews|id, user_id, destination_id, rating(1..5), text, status, reviewed_by|Tidak ada verified badge|
+|content_reports|id, reporter_id, target_type, target_id, reason, status|Review admin|
+|support_cases, support_messages|id, created_by, assigned_to nullable, subject, status; case_id, sender_id, body|Support, bukan booking|
+|notifications|id, user_id, type, payload_json, read_at|Non-transaksi|
+|audit_logs|id, actor_id, active_role, action, resource_type, resource_id, before_json, after_json, timestamp|Jangan simpan secret/PII berlebihan|
+
+## Aturan konsistensi
+- UNIQUE favorit; UNIQUE region regency_code; satu media cover CURRENT approved per destination via constraint/service transaction.
+- Saat status OPEN: reason/reopen boleh null; saat non-OPEN reason nonblank (validator dan CHECK bila didukung).
+- `estimated_reopen_at` = nullable. Jangan ubah otomatis ke OPEN ketika tanggal terlewati.
+- Admin wilayah review hanya untuk `destinations.region_id` sesuai assignment (jika admin multi-wilayah, buat user_region_assignments).
+- Gunakan transaksi DB untuk review/publish, perbaiki race conditions.
+- Tidak boleh membuat tabel bookings/payments/accommodations/transports/refunds/ledgers/payouts/tickets/checkins.
+- Dokumentasikan pilihan implementation detail yang berbeda dari blueprint ini di `docs/ARCHITECTURE_DECISIONS_IMPLEMENTED.md`.
