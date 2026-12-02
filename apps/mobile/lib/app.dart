@@ -9,14 +9,26 @@ import 'features/destinations/presentation/detail_screen.dart';
 import 'features/roles/domain/app_role.dart';
 import 'features/roles/presentation/dashboard_screen.dart';
 import 'shared/async_panel.dart';
+import 'features/destinations/domain/catalog.dart';
+import 'features/traveler/account_screen.dart';
+import 'features/traveler/traveler_api.dart';
+import 'features/traveler/trips_screen.dart';
+import 'features/traveler/recommendations_screen.dart';
 import 'shared/design/theme.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final session = ref.watch(sessionProvider);
+  final refresh = ValueNotifier(0);
+  ref.listen(accountProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
   final router = GoRouter(
+    refreshListenable: refresh,
     routes: [
       GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
       GoRoute(path: '/explore', builder: (_, _) => const ExploreScreen()),
+      GoRoute(
+        path: '/rekomendasi',
+        builder: (_, _) => const RecommendationsScreen(),
+      ),
       GoRoute(
         path: '/destinations/:id',
         builder: (_, state) {
@@ -38,10 +50,59 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ),
       ),
+      for (final mode in AccountScreen.labels.keys)
+        GoRoute(path: '/akun/$mode', builder: (_, _) => AccountScreen(mode)),
+      GoRoute(path: '/profil', builder: (_, _) => const ProfileScreen()),
+      GoRoute(
+        path: '/favorit',
+        builder: (_, _) =>
+            const TravelerGate(child: TravelerListScreen(favorites: true)),
+      ),
+      GoRoute(
+        path: '/pilih-destinasi',
+        builder: (_, state) => TravelerGate(
+          child: PickDestinationScreen(favorite: state.extra == true),
+        ),
+      ),
+      GoRoute(
+        path: '/perjalanan',
+        builder: (_, state) => TravelerGate(
+          child: TravelerListScreen(add: state.extra as Destination?),
+        ),
+      ),
+      GoRoute(
+        path: '/perjalanan/baru',
+        builder: (_, state) =>
+            TravelerGate(child: TripScreen(add: state.extra as Destination?)),
+      ),
+      GoRoute(
+        path: '/perjalanan/:id',
+        builder: (_, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '');
+          return id == null || id < 1
+              ? const Scaffold(
+                  body: MessagePanel('Perjalanan tidak ditemukan.'),
+                )
+              : TravelerGate(
+                  child: TripScreen(
+                    key: ValueKey(id),
+                    id: id,
+                    add: state.extra as Destination?,
+                  ),
+                );
+        },
+      ),
       GoRoute(
         path: '/dashboard/:role',
-        redirect: (_, state) =>
-            dashboardRedirect(session, state.pathParameters['role']),
+        redirect: (_, state) {
+          final account = ref.read(accountProvider).value;
+          final target = AppRole.fromCode(state.pathParameters['role']);
+          return (account != null &&
+                  target != null &&
+                  account.role == target.code)
+              ? null
+              : '/access-denied';
+        },
         builder: (_, state) =>
             DashboardScreen(AppRole.fromCode(state.pathParameters['role'])!),
       ),

@@ -1,21 +1,25 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../traveler/traveler_api.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../shared/design/components.dart';
 import '../../../shared/design/theme.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
     appBar: AppBar(
       title: const Text('Rancak Trip'),
-      actions: const [
+      actions: [
         Padding(
-          padding: EdgeInsets.only(right: RancakSpace.lg),
-          child: RancakTag('Tamu'),
+          padding: const EdgeInsets.only(right: RancakSpace.lg),
+          child: RancakTag(
+            ref.watch(accountProvider).value == null ? 'Tamu' : 'Akun',
+          ),
         ),
       ],
     ),

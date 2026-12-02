@@ -77,7 +77,7 @@ class ApiCatalogRepository implements CatalogRepository {
   );
 }
 
-final catalogRepositoryProvider = Provider<CatalogRepository>((ref) {
+final apiClientProvider = Provider<Dio>((ref) {
   const base = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: 'http://localhost:8000/api/v1',
@@ -98,8 +98,11 @@ final catalogRepositoryProvider = Provider<CatalogRepository>((ref) {
     ),
   );
   ref.onDispose(() => dio.close());
-  return ApiCatalogRepository(dio);
+  return dio;
 });
+final catalogRepositoryProvider = Provider<CatalogRepository>(
+  (ref) => ApiCatalogRepository(ref.watch(apiClientProvider)),
+);
 final regionsProvider = FutureProvider.autoDispose<List<Region>>(
   (ref) => ref.watch(catalogRepositoryProvider).regions(),
 );

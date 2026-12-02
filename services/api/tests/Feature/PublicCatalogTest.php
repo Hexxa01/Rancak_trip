@@ -64,7 +64,8 @@ class PublicCatalogTest extends TestCase
     public function test_nonpublic_and_missing_details_are_indistinguishable(): void
     {
         foreach (['DRAFT', 'PENDING_REVIEW', 'REJECTED', 'ARCHIVED'] as $status) {
-            $d = Destination::factory()->create(['publication_status' => $status]);
+            $d = Destination::where('slug', 'demo-taman-imajinasi')->firstOrFail()->replicate();
+            $d->forceFill(['slug' => 'uji-visibilitas-'.strtolower($status), 'publication_status' => $status])->save();
             $this->getJson('/api/v1/destinations/'.$d->id)->assertNotFound()->assertJsonPath('code', 'NOT_FOUND');
         }
         foreach (['99999999', 'not-an-id', '9999999999999999999999999999'] as $id) {
@@ -126,8 +127,10 @@ class PublicCatalogTest extends TestCase
 
     public function test_database_enforces_reason_for_nonopen_status(): void
     {
+        $destination = Destination::where('slug', 'demo-taman-imajinasi')->firstOrFail();
         $this->expectException(QueryException::class);
-        Destination::factory()->create(['operation_status' => 'UNDER_MAINTENANCE', 'status_reason' => '   ']);
+        $this->expectExceptionCode('23514');
+        $destination->update(['operation_status' => 'UNDER_MAINTENANCE', 'status_reason' => '   ']);
     }
 
     public function test_catalog_exposes_no_write_endpoints(): void

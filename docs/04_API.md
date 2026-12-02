@@ -32,3 +32,16 @@ JSON: `{ "data": ..., "meta": ..., "message": ... }` untuk sukses, `{ "message":
 
 ## Examples
 Lihat `contracts/examples.json` untuk JSON response target; Codex membuat OpenAPI lengkap untuk endpoint yang benar-benar diimplementasikan dan mengembangkannya per fase.
+
+## Implementasi Wisatawan Fase 2
+
+Kontrak yang berlaku tersedia di [OpenAPI](../contracts/openapi.json).
+Flutter memanggil `/api/v1` dengan token Sanctum. Situs `/wisata` memakai
+route privat `/wisata/api` dengan cookie dan proteksi CSRF. Katalog publik tetap
+dapat dibaca pada `/api/v1`.
+
+- `POST /auth/register|login|logout|renew|verify-email|send-verification|forgot-password|reset-password|select-role`.
+- `GET /auth/me` dan `PATCH /auth/me` untuk profil. `GET /auth/roles` untuk daftar grant yang sah. `GET /auth/admin-access` hanya untuk Super Admin dengan MFA masih berlaku.
+- `GET /me/favorites` serta `GET|PUT|DELETE /me/favorites/{destination}`. `PUT` idempoten dan mewajibkan destinasi terbit.
+- `GET|POST /me/itineraries` serta `GET|PATCH|DELETE /me/itineraries/{itinerary}`. PATCH memuat versi dan susunan hari/persinggahan yang menggantikan agregat dalam satu transaksi.
+- `GET /destinations/recommendations`. Filter status bawaan `OPEN`, dengan wilayah, kategori, fasilitas, harga dan anggaran opsional.

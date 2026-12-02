@@ -22,3 +22,15 @@
 
 ## Change management
 Jika ada keputusan produk baru yang bertentangan dengan FINAL, minta user approval. Implementasikan fitur opsional hanya pada fase yang sesuai. Jangan mengganti dashboard mobile dengan web karena alasan kenyamanan developer.
+
+## Keputusan implementasi Fase 2
+
+- Flutter memakai token Sanctum dengan masa berlaku delapan jam dan pembaruan
+  dengan sandi. Situs Wisatawan memakai Laravel Blade dan sesi cookie pada origin
+  yang sama. Kedua klien memakai aturan otorisasi server yang sama.
+- Super Admin wajib memakai TOTP segar. Akun dengan grant lama memerlukan
+  peninjauan status persetujuan sebelum aktivasinya tersedia.
+- Itinerary privat secara bawaan. Perubahan agregat dikunci dan diberi versi.
+  Jadwal mengikuti WIB dan estimasi hanya memakai harga yang diketahui.
+- Spesifikasi Fase 2 mengecualikan fitur pemandu. Referensi historis dan data
+  Fase 1 dipertahankan tanpa menambah akses pemandu.
