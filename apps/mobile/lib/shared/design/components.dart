@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../features/traveler/traveler_api.dart';
 
 import 'theme.dart';
 
@@ -160,27 +163,56 @@ class RancakPageList extends StatelessWidget {
   );
 }
 
-class GuestNavigation extends StatelessWidget {
+class GuestNavigation extends ConsumerWidget {
   const GuestNavigation(this.selectedIndex, {super.key});
   final int selectedIndex;
 
   @override
-  Widget build(BuildContext context) => NavigationBar(
-    selectedIndex: selectedIndex,
-    onDestinationSelected: (index) {
-      if (index != selectedIndex) context.go(index == 0 ? '/' : '/explore');
-    },
-    destinations: const [
-      NavigationDestination(
-        icon: Icon(RancakIcon.home),
-        selectedIcon: Icon(Icons.home),
-        label: 'Beranda',
-      ),
-      NavigationDestination(
-        icon: Icon(RancakIcon.explore),
-        selectedIcon: Icon(Icons.explore),
-        label: 'Jelajah',
-      ),
-    ],
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final account = ref.watch(accountProvider).value;
+    final traveler = account?.role == 'WISATAWAN';
+    final paths = [
+      '/',
+      '/explore',
+      if (traveler) ...['/perjalanan', '/favorit'],
+      '/profil',
+    ];
+    return NavigationBar(
+      selectedIndex: traveler
+          ? selectedIndex
+          : selectedIndex > 1
+          ? 2
+          : selectedIndex,
+      labelBehavior: traveler
+          ? NavigationDestinationLabelBehavior.onlyShowSelected
+          : null,
+      onDestinationSelected: (index) => context.go(paths[index]),
+      destinations: [
+        const NavigationDestination(
+          icon: Icon(RancakIcon.home),
+          selectedIcon: Icon(Icons.home),
+          label: 'Beranda',
+        ),
+        NavigationDestination(
+          icon: const Icon(RancakIcon.explore),
+          selectedIcon: const Icon(Icons.explore),
+          label: traveler ? 'Eksplorasi' : 'Jelajah',
+        ),
+        if (traveler) ...const [
+          NavigationDestination(
+            icon: Icon(Icons.event_note_outlined),
+            label: 'Trip Planner',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_border),
+            label: 'Favorit',
+          ),
+        ],
+        NavigationDestination(
+          icon: const Icon(Icons.person_outline),
+          label: account == null ? 'Masuk' : 'Profil',
+        ),
+      ],
+    );
+  }
 }

@@ -41,7 +41,16 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     );
     final result = ref.watch(destinationPageProvider(filter));
     return Scaffold(
-      appBar: AppBar(title: const Text('Jelajah destinasi')),
+      appBar: AppBar(
+        title: const Text('Jelajah destinasi'),
+        actions: [
+          IconButton(
+            tooltip: 'Rekomendasi destinasi',
+            icon: const Icon(Icons.auto_awesome_outlined),
+            onPressed: () => context.push('/rekomendasi'),
+          ),
+        ],
+      ),
       body: RancakPageList(
         children: [
           RancakSearchField(

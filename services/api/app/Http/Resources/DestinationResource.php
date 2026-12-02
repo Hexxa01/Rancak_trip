@@ -13,6 +13,7 @@ class DestinationResource extends JsonResource
         $detail = $this->relationLoaded('openingHours');
 
         return [
+            'indicative_price_idr' => $this->when($request->routeIs('recommendations'), $this->indicative_price_idr),
             'id' => $this->id, 'name' => $this->name, 'slug' => $this->slug, 'summary' => $this->summary,
             'is_demo' => $this->is_demo, 'publication_status' => $this->publication_status,
             'region' => new RegionResource($this->region),

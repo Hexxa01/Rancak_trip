@@ -8,6 +8,8 @@ import '../../../shared/async_panel.dart';
 import '../../../shared/design/components.dart';
 import '../../../shared/design/theme.dart';
 import 'status_panel.dart';
+import '../../traveler/traveler_api.dart';
+import '../../traveler/trips_screen.dart';
 
 class DetailScreen extends ConsumerWidget {
   final int id;
@@ -90,6 +92,15 @@ class DetailScreen extends ConsumerWidget {
                     label: 'Buka Google Maps',
                   ),
                 ],
+                const SizedBox(height: RancakSpace.lg),
+                if (ref.watch(accountProvider).value?.role == 'WISATAWAN')
+                  FavoriteActions(d, key: ValueKey(d.id))
+                else if (ref.watch(accountProvider).value == null)
+                  RancakButton(
+                    label: 'Masuk untuk menyimpan favorit',
+                    outlined: true,
+                    onPressed: () => context.push('/akun/login'),
+                  ),
                 const SizedBox(height: RancakSpace.xl),
                 Text('Jam buka', style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: RancakSpace.sm),

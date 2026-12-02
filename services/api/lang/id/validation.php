@@ -1,0 +1,31 @@
+<?php
+
+return [
+    'after_or_equal' => ':attribute harus pada atau setelah :date.',
+    'array' => ':attribute harus berupa kumpulan nilai yang valid.',
+    'before_or_equal' => ':attribute harus pada atau sebelum :date.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'date_format' => ':attribute harus mengikuti format :format.',
+    'distinct' => ':attribute tidak boleh berulang.',
+    'email' => ':attribute harus berupa alamat email yang valid.',
+    'in' => 'Pilihan :attribute tidak tersedia.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'list' => ':attribute harus berupa daftar berurutan.',
+    'max' => ['array' => ':attribute paling banyak :max entri.', 'numeric' => ':attribute paling besar :max.', 'string' => ':attribute paling banyak :max karakter.'],
+    'min' => ['array' => ':attribute setidaknya :min entri.', 'numeric' => ':attribute paling kecil :min.', 'string' => ':attribute setidaknya :min karakter.'],
+    'present' => ':attribute wajib disertakan.',
+    'prohibited' => ':attribute tidak dapat disetel.',
+    'regex' => 'Format :attribute tidak valid.',
+    'required' => ':attribute wajib diisi.',
+    'required_without' => ':attribute wajib disertakan jika :values tidak tersedia.',
+    'size' => ['string' => ':attribute harus :size karakter.'],
+    'string' => ':attribute harus berupa teks.',
+    'unique' => ':attribute sudah terdaftar.',
+    'attributes' => [
+        'email' => 'Email', 'name' => 'Nama', 'password' => 'Sandi', 'code' => 'Kode',
+        'mfa_code' => 'Kode autentikator', 'role' => 'Peran', 'version' => 'Versi',
+        'start_date' => 'Tanggal mulai', 'end_date' => 'Tanggal selesai',
+        'days.*.stops.*.duration_minutes' => 'Durasi kunjungan',
+        'days.*.stops.*.visit_time' => 'Waktu kunjungan',
+    ],
+];

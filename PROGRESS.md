@@ -90,9 +90,18 @@ Tanggal validasi: 2 Desember 2026 (Asia/Jakarta).
 - **DONE** — `flutter analyze` bersih. `flutter test --reporter expanded` lulus 26 tes, termasuk tiga skenario ukuran layar dengan skala teks 1,6×. Uji katalog Flutter melalui Laravel dan PostgreSQL lulus 1 tes. Regresi backend lulus 32 tes (152 asersi).
 - **PARTIAL** — Validasi platform. Tata letak diperiksa dengan pengujian widget pada beberapa ukuran layar dan teks diperbesar. Pemeriksaan langsung pada perangkat Android dan iOS belum dijalankan.
 
+## Fase 2 — gerbang implementasi PASS
+
+- **DONE lokal** — Auth Laravel Sanctum untuk Flutter, sesi cookie dan CSRF untuk situs Wisatawan, verifikasi email, reset sandi, pembaruan sesi, peran aktif, MFA Super Admin dan audit.
+- **DONE lokal** — Favorit privat, itinerary multi-hari dengan urutan, peringatan konflik, estimasi biaya informatif dan salin teks, serta rekomendasi destinasi terbit.
+- **DONE lokal** — Migration Fase 2 berjalan pada PostgreSQL dan kontrak OpenAPI mencakup 29 operasi. Laravel lulus 40 tes, Flutter lulus 30 tes dan 2 uji integrasi langsung, serta alur browser lulus. Rincian ada di [laporan tes](docs/test-reports/PHASE_02.md).
+- **DONE** — Build APK debug lulus setelah akses artefak Flutter berlaku. Gradle selesai dalam 196,7 detik. APK memakai URL API emulator `http://10.0.2.2:3000/api/v1`. Uji perangkat Android dan build iOS belum dilakukan.
+- Bootstrap PHPUnit kini memblokir pengujian jika koneksi tidak mengarah ke `rancak_trip_test`. Pengujian awal sebelum perbaikan menjalankan ulang migrasi pada database lokal pengembangan. Isi database sebelum pengujian awal tidak dapat dipastikan.
+- [Panduan serah terima](docs/handoff/PHASE_02.md) memuat skema, cara menjalankan, konfigurasi sesi dan akses, serta catatan untuk Fase 3.
+
 ## Fase selanjutnya
 
-- **Fase 2:** NOT STARTED.
+- **Fase 2:** PASS pada gerbang implementasi.
 - **Fase 3:** NOT STARTED.
 - **Fase 4:** NOT STARTED.
 - **Fase 5:** NOT STARTED.
