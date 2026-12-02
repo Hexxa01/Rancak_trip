@@ -17,7 +17,7 @@ class Destination extends Model
 
     protected function casts(): array
     {
-        return ['draft_content' => 'array', 'is_demo' => 'boolean', 'status_updated_at' => 'immutable_datetime', 'estimated_reopen_at' => 'immutable_datetime', 'latitude' => 'float', 'longitude' => 'float'];
+        return ['published_gallery' => 'array', 'draft_content' => 'array', 'is_demo' => 'boolean', 'status_updated_at' => 'immutable_datetime', 'estimated_reopen_at' => 'immutable_datetime', 'latitude' => 'float', 'longitude' => 'float'];
     }
 
     public function scopePublished(Builder $query): Builder

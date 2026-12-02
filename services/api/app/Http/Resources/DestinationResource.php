@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Support\GoogleMapsUrl;
+use App\Support\MediaGallery;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -28,8 +29,7 @@ class DestinationResource extends JsonResource
             'google_maps_url' => $this->when($detail, $this->publication_status === 'PUBLISHED' && ($this->published_at || $this->maps_approval_status === 'APPROVED') && GoogleMapsUrl::isAllowed($this->google_maps_url) ? $this->google_maps_url : null),
             'facilities' => $this->whenLoaded('facilities', fn () => $this->facilities->map(fn ($f) => ['id' => $f->id, 'name' => $f->name, 'slug' => $f->slug])),
             'opening_hours' => $this->whenLoaded('openingHours', fn () => $this->openingHours->map(fn ($h) => ['weekday' => $h->weekday, 'opens_at' => $h->opens_at, 'closes_at' => $h->closes_at, 'is_closed' => $h->is_closed])),
-            // Media upload/publication belongs to phase 4; never expose storage paths.
-            'media' => $this->when($detail, []),
+            'media' => $this->when($detail, fn () => MediaGallery::publicItems($this->published_gallery ?? [])),
         ];
     }
 }

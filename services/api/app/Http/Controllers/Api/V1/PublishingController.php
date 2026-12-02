@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Models\Destination;
 use App\Support\GoogleMapsUrl;
+use App\Support\MediaGallery;
 use App\Support\PartnerEvents;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -34,6 +35,7 @@ class PublishingController
             'indicative_price_idr' => 'nullable|integer|min:0|max:2147483647',
             'additional_costs' => 'nullable|string|max:1000',
             'contact' => 'nullable|string|regex:/^[+0-9 ()-]{6,24}$/',
+            'gallery' => 'sometimes|array|list|max:30',
             'facility_ids' => 'sometimes|array|list|max:100',
             'facility_ids.*' => 'integer|distinct|exists:facilities,id',
             'opening_hours' => 'sometimes|array|list|max:7',
@@ -72,6 +74,7 @@ class PublishingController
             return $d->draft_content;
         }
         $data = $d->only(self::FIELDS);
+        $data['gallery'] = $d->published_gallery ?? [];
         if ($d->maps_approval_status !== 'APPROVED' && ! $d->published_at) {
             $data['google_maps_url'] = null;
         }
@@ -89,6 +92,7 @@ class PublishingController
 
         return DB::transaction(function () use ($r, $organization, $content) {
             $org = OrganizationController::authorized($r, $organization);
+            abort_if(! empty($content['gallery']), 422);
             $dest = Destination::create(['organization_id' => $organization, 'region_id' => $org->region_id, 'slug' => (string) Str::uuid(), 'name' => $content['name'] ?? 'Draf destinasi', 'summary' => '', 'description' => '', 'address' => '', 'publication_status' => 'DRAFT', 'draft_content' => $content, 'edit_version' => 1]);
             PartnerEvents::record($r, $organization, 'draf_dibuat', $dest->id);
 
@@ -121,7 +125,10 @@ class PublishingController
                 'draft' => 'draf_diubah','archive' => 'destinasi_diarsipkan','publish' => $d->published_at ? 'perubahan_diterbitkan' : 'destinasi_diterbitkan'
             };
             if ($action === 'draft') {
-                $d->draft_content = $this->validateContent(array_replace($this->current($d), $r->input('content')), false);
+                $content = $this->validateContent(array_replace($this->current($d), $r->input('content')), false);
+                $content['gallery'] = MediaGallery::validateFor($d, $content['gallery'] ?? [], false);
+                MediaGallery::recordEdit($r, $d, $this->current($d)['gallery'] ?? [], $content['gallery']);
+                $d->draft_content = $content;
             } elseif ($action === 'archive') {
                 $d->publication_status = 'ARCHIVED';
             } else {
@@ -137,6 +144,7 @@ class PublishingController
                 $d->draft_content = null;
                 $d->publication_status = 'PUBLISHED';
                 $d->published_at = now();
+                $d->published_gallery = MediaGallery::validateFor($d, $content['gallery'] ?? [], true);
                 $d->published_version = $d->edit_version + 1;
                 DB::table('destination_revisions')->insert(['destination_id' => $destination, 'version' => $d->edit_version + 1, 'source_status' => 'PUBLISHED', 'content' => json_encode($content, JSON_THROW_ON_ERROR)]);
             }

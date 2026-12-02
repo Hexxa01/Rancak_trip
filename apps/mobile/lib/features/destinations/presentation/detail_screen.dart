@@ -8,6 +8,7 @@ import '../../../shared/async_panel.dart';
 import '../../../shared/design/components.dart';
 import '../../../shared/design/theme.dart';
 import 'status_panel.dart';
+import '../../business/gallery.dart';
 import '../../traveler/traveler_api.dart';
 import '../../traveler/trips_screen.dart';
 
@@ -169,9 +170,11 @@ class DetailScreen extends ConsumerWidget {
                         .toList(),
                   ),
                 const SizedBox(height: RancakSpace.xl),
-                const EmptyPanel(
-                  'Belum ada media yang dipublikasikan.',
-                  icon: RancakIcon.gallery,
+                PublishedGallery(d.media),
+                RancakButton(
+                  label: 'UMKM di wilayah ini',
+                  onPressed: () =>
+                      context.push('/usaha/katalog?region_id=${d.region.id}'),
                 ),
               ],
             ),

@@ -50,6 +50,7 @@ class Destination {
   final String? reason, mapsUrl, updatedByRole, contact, additionalCosts;
   final num? latitude, longitude, price;
   final DateTime? updatedAt, estimatedReopenAt;
+  final List<Map<String, dynamic>> media;
   final List<String> facilities;
   final List<OpeningHour> openingHours;
   Destination.fromJson(Map<String, dynamic> json)
@@ -74,6 +75,7 @@ class Destination {
       estimatedReopenAt = DateTime.tryParse(
         json['estimated_reopen_at'] as String? ?? '',
       ),
+      media = (json['media'] as List? ?? []).cast<Map<String, dynamic>>(),
       facilities = (json['facilities'] as List? ?? [])
           .map((f) => (f as Map<String, dynamic>)['name'] as String)
           .toList(),

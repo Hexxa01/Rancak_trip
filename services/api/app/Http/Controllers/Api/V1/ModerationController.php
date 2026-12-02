@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Models\BusinessEntry;
 use App\Models\Destination;
+use App\Models\MediaAsset;
 use App\Models\Organization;
 use App\Support\PartnerEvents;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class ModerationController
 {
@@ -16,7 +19,7 @@ class ModerationController
         if ($resource === 'audit') {
             return DB::table('partner_events')->orderByDesc('id')->paginate(50);
         }
-        $query = $resource === 'organizations' ? Organization::where('type', 'POKDARWIS') : Destination::query();
+        $query = $resource === 'organizations' ? Organization::whereIn('type', ['POKDARWIS', 'UMKM']) : Destination::query();
         if (isset($data['region_id'])) {
             $query->where('region_id', $data['region_id']);
         }
@@ -30,7 +33,7 @@ class ModerationController
     public function detail(string $resource, int $id)
     {
         if ($resource === 'organizations') {
-            $org = Organization::where('type', 'POKDARWIS')->findOrFail($id);
+            $org = Organization::whereIn('type', ['POKDARWIS', 'UMKM'])->findOrFail($id);
 
             return ['data' => $org, 'members' => $org->members()->get(['users.id', 'users.is_active'])];
         }
@@ -44,7 +47,7 @@ class ModerationController
 
         return DB::transaction(function () use ($r, $resource, $id, $action, $data) {
             if ($resource === 'organizations') {
-                $org = Organization::where('type', 'POKDARWIS')->lockForUpdate()->findOrFail($id);
+                $org = Organization::whereIn('type', ['POKDARWIS', 'UMKM'])->lockForUpdate()->findOrFail($id);
                 if ($action === 'restore') {
                     abort_unless($org->moderation_reason && $org->verification_status === 'SUSPENDED', 409);
                 } else {
@@ -60,6 +63,33 @@ class ModerationController
                 $destination = $id;
             }
             PartnerEvents::record($r, $organization, $resource.'.'.$action, $destination, $data, true);
+
+            return response()->noContent();
+        });
+    }
+
+    public function catalogIndex(string $resource)
+    {
+        $q = $resource === 'assets' ? MediaAsset::query() : BusinessEntry::query();
+
+        return $q->orderByDesc('created_at')->paginate(30);
+    }
+
+    public function catalogAction(Request $r, string $resource, string $id, string $action)
+    {
+        $v = $r->validate(['reason' => 'required|string|max:500']);
+
+        return DB::transaction(function () use ($r, $resource, $id, $action, $v) {
+            if ($resource === 'assets') {
+                abort_unless(Str::isUuid($id), 404);
+                $q = MediaAsset::query();
+            } else {
+                abort_unless(ctype_digit($id) && strlen($id) < 19, 404);
+                $q = BusinessEntry::query();
+            }
+            $item = $q->lockForUpdate()->findOrFail($id);
+            $item->update(['moderation_reason' => $action === 'restore' ? null : $v['reason']]);
+            PartnerEvents::record($r, $item->organization_id, $resource.'.'.$action, details: ['resource' => $id] + $v, notify: true);
 
             return response()->noContent();
         });

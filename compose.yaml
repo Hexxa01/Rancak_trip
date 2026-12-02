@@ -16,7 +16,7 @@ services:
       timeout: 3s
       retries: 20
   api:
-    image: rancak-api:phase1
+    image: rancak-api:phase4
     build: ./services/api
     command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000", "--no-reload"]
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
@@ -32,5 +32,21 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  media-worker:
+    image: rancak-api:phase4
+    env_file: ./services/api/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_QUEUE_RETRY_AFTER: 200
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    volumes:
+      - ./services/api:/app
+    depends_on:
+      api:
+        condition: service_started
+    command: ["php", "artisan", "queue:work", "database", "--queue=media", "--timeout=160", "--tries=3"]
+    restart: unless-stopped
+
 volumes:
   pgdata:

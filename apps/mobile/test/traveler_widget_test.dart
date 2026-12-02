@@ -29,6 +29,8 @@ class TestTraveler {
           final headers = options.headers;
           final path = options.path;
           if (path != 'auth/login' &&
+              path != 'regions' &&
+              !path.startsWith('businesses') &&
               headers['Authorization'] != 'Bearer unit-session') {
             handler.reject(
               DioException(
@@ -79,6 +81,43 @@ class TestTraveler {
             ('GET', 'partner/organizations/7/destinations?page=1') => {
               'data': <Json>[],
               'last_page': 1,
+            },
+            ('GET', 'umkm/organizations') => {
+              'data': [
+                {'id': 7, 'name': 'Usaha DEMO'},
+              ],
+            },
+            ('GET', 'umkm/organizations/7/analytics') => {
+              'products': [
+                {'state': 'draft', 'total': 1},
+              ],
+              'data': <Json>[],
+            },
+            ('GET', 'umkm/organizations/7/entries?page=1') => {
+              'data': [
+                {
+                  'id': 3,
+                  'state': 'draft',
+                  'draft': {'name': 'Produk DEMO'},
+                },
+              ],
+              'last_page': 1,
+            },
+            ('GET', 'businesses?page=1') => {
+              'data': [
+                {'id': 2, 'category': 'kuliner', 'name': 'Usaha DEMO'},
+              ],
+              'last_page': 1,
+            },
+            ('GET', 'businesses/2') => {
+              'data': {
+                'kind': 'profile',
+                'category': 'kuliner',
+                'name': 'Usaha DEMO',
+                'description': 'Katalog uji',
+                'gallery': <Json>[],
+              },
+              'contact': {'telephone': '08110000000'},
             },
             ('GET', 'auth/me') => {'data': account},
             ('GET', 'me/favorites/1') => {
@@ -176,6 +215,30 @@ Future<void> tap(WidgetTester tester, String text) async {
 }
 
 void main() {
+  testWidgets('Tamu membuka katalog dan detail usaha pada layar ponsel', (
+    tester,
+  ) async {
+    await launch(tester, TestTraveler(), '/usaha/katalog');
+    await tap(tester, 'Usaha DEMO');
+    expect(find.text('Katalog uji'), findsOneWidget);
+    expect(find.text('Belum ada media yang dipublikasikan.'), findsOneWidget);
+    expect(find.text('Telepon'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Pemilik UMKM melihat draf dan ringkasan organisasinya', (
+    tester,
+  ) async {
+    await launch(
+      tester,
+      TestTraveler()..role = 'UMKM',
+      '/usaha/kelola',
+      signedIn: true,
+    );
+    expect(find.text('Produk DEMO'), findsOneWidget);
+    expect(find.text('Produk draft · 1'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'Tamu ditolak, masuk, ganti peran, lalu keluar dan hapus sesi lokal',
     (tester) async {

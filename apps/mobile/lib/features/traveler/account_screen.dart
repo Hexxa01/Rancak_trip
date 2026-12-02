@@ -294,9 +294,16 @@ class ProfileScreen extends ConsumerWidget {
                     label: 'Moderasi',
                     onPressed: () => context.push('/mitra/moderasi'),
                   ),
+                if (user.role == 'WISATAWAN' &&
+                    !user.roles.any((r) => r['code'] == 'UMKM'))
+                  RancakButton(
+                    label: 'Daftar UMKM',
+                    onPressed: () => context.push('/usaha/daftar'),
+                  ),
                 if (user.role == 'UMKM')
-                  const Text(
-                    'Pengelolaan untuk peran ini belum tersedia pada Fase 2.',
+                  RancakButton(
+                    label: 'Usaha saya',
+                    onPressed: () => context.push('/usaha/kelola'),
                   ),
                 for (final role in user.roles)
                   if (role['code'] != user.role ||

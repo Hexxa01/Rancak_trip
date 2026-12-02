@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'location_picker.dart';
+import '../business/gallery.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../traveler/traveler_api.dart';
@@ -33,9 +34,10 @@ const _statuses = {
   'TEMPORARILY_CLOSED': 'Tutup sementara',
   'UNDER_MAINTENANCE': 'Dalam perawatan',
 };
-final _load = FutureProvider.autoDispose.family<Json, String>(
-  (ref, path) => ref.watch(travelerApiProvider).request(path),
-);
+final _load = FutureProvider.autoDispose.family<Json, String>((ref, path) {
+  ref.watch(accountProvider);
+  return ref.watch(travelerApiProvider).request(path);
+});
 
 class PartnerScreen extends ConsumerStatefulWidget {
   const PartnerScreen(this.mode, {super.key});
@@ -314,6 +316,12 @@ class _PartnerState extends ConsumerState<PartnerScreen> {
               ref.invalidate(_load(path));
             },
           ),
+          MediaEditor(
+            key: ValueKey('$path/${d['edit_version']}'),
+            target: 'organizations/${o['id']}/destinations/$id/media',
+            gallery: records(v['gallery'] ?? []),
+            save: (gallery) => change('draft', {'gallery': gallery}),
+          ),
           const Text('Histori'),
           for (final rev in records(payload['data']['history']))
             Text('Versi ${rev['version']} · ${rev['created_at']}'),
@@ -374,6 +382,8 @@ class _PartnerState extends ConsumerState<PartnerScreen> {
             for (final t in {
               'organizations': 'Organisasi',
               'destinations': 'Destinasi',
+              'catalog/assets': 'Media',
+              'catalog/entries': 'Profil dan produk',
               'audit': 'Audit',
             }.entries)
               action(
@@ -387,7 +397,7 @@ class _PartnerState extends ConsumerState<PartnerScreen> {
               ),
           ],
         ),
-        if (admin != 'audit')
+        if (admin != 'audit' && !admin.startsWith('catalog/'))
           loaded(
             'regions',
             (r) => PartnerForm(
@@ -413,14 +423,19 @@ class _PartnerState extends ConsumerState<PartnerScreen> {
                 Card(
                   child: Column(
                     children: [
-                      Text(row['name'] ?? row['action']),
+                      Text(
+                        row['name'] ??
+                            row['action'] ??
+                            row['draft']?['name'] ??
+                            '${row['format']} · ${row['id']}',
+                      ),
                       Text(
                         row['moderation_reason'] ??
                             row['verification_status'] ??
                             row['publication_status'] ??
                             row['created_at'],
                       ),
-                      if (admin != 'audit')
+                      if (admin != 'audit' && !admin.startsWith('catalog/'))
                         action(
                           'Lihat detail',
                           () => setState(() => detailId = row['id']),
@@ -484,6 +499,7 @@ class PartnerForm extends ConsumerStatefulWidget {
     required this.label,
     required this.submit,
     this.facilities,
+    this.allowClear = false,
     super.key,
   });
   final Map<String, String> labels;
@@ -492,6 +508,7 @@ class PartnerForm extends ConsumerStatefulWidget {
   final String label;
   final Submit submit;
   final List<Json>? facilities;
+  final bool allowClear;
   @override
   ConsumerState<PartnerForm> createState() => _FormState();
 }
@@ -521,7 +538,7 @@ class _FormState extends ConsumerState<PartnerForm> {
           initialValue: values[e.key]?.toString(),
           onChanged: (v) {
             if (v.isEmpty) {
-              if (widget.facilities != null) {
+              if (widget.facilities != null || widget.allowClear) {
                 values[e.key] = null;
               } else {
                 values.remove(e.key);

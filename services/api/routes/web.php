@@ -14,4 +14,5 @@ Route::get('/wisata', fn () => response()->view('traveler')->withHeaders([
 Route::prefix('wisata/api')->middleware('throttle:120,1')->group(function () {
     require __DIR__.'/traveler.php';
     require __DIR__.'/partner.php';
+    require __DIR__.'/business.php';
 });

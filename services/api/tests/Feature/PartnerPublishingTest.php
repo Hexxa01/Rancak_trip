@@ -5,8 +5,11 @@ namespace Tests\Feature;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use OTPHP\TOTP;
+use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
 class PartnerPublishingTest extends TestCase
@@ -148,7 +151,36 @@ class PartnerPublishingTest extends TestCase
         $this->api('POST', "$path/publish", ['version' => 6], $t)->assertForbidden();
         $this->api('POST', "moderation/destinations/$id/restore", ['reason' => 'Selesai'], $a)->assertNoContent();
         $this->api('POST', "$path/publish", ['version' => 6], $t)->assertOk();
-        $this->api('GET','me/favorites',[],$traveler)->assertJsonPath('data.0.id',$id);
-        $this->assertDatabaseCount('itinerary_stops',1);
+        $this->api('GET', 'me/favorites', [], $traveler)->assertJsonPath('data.0.id', $id);
+        $this->assertDatabaseCount('itinerary_stops', 1);
+        $library = "organizations/$org/destinations/$id/media";
+        $gallery = [];
+        foreach (['jpg', 'mp4'] as $format) {
+            $file = sys_get_temp_dir().'/'.Str::uuid().'.'.$format;
+            try {
+                (new Process(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=red:s=32x32:d=0.2', '-threads', '1', ...($format === 'jpg' ? ['-frames:v', '1'] : ['-c:v', 'libx264']), '-y', $file]))->mustRun();
+                $asset = $this->api('POST', $library, ['request_id' => (string) Str::uuid(), 'format' => $format, 'bytes' => filesize($file)], $t)->assertCreated()->json('data.id');
+                $this->api('POST', "assets/$asset/upload", ['file' => new UploadedFile($file, "uji.$format", test: true)], $t)->assertAccepted();
+                $this->artisan('queue:work', ['connection' => 'database', '--queue' => 'media', '--once' => true])->assertExitCode(0);
+                $this->api('GET', "assets/$asset", [], $t)->assertJsonPath('data.status', 'ready');
+                $gallery[] = ['id' => $asset, 'cover' => $format === 'jpg', 'alt' => 'Media pengujian'];
+            } finally {
+                if (is_file($file)) {
+                    unlink($file);
+                }
+            }
+        }
+        $this->api('POST', "$path/draft", ['version' => 7, 'content' => ['gallery' => $gallery]], $t)->assertOk();
+        $this->api('GET', "destinations/$id")->assertJsonCount(0, 'data.media');
+        $this->api('POST', "$path/publish", ['version' => 8], $t)->assertOk();
+        $this->api('GET', "destinations/$id")->assertJsonPath('data.media.0.cover', true)->assertJsonPath('data.operation_status', 'TEMPORARILY_CLOSED');
+        $this->api('POST', "$path/draft", ['version' => 9, 'content' => ['gallery' => array_reverse($gallery)]], $t)->assertOk();
+        $this->api('GET', "destinations/$id")->assertJsonPath('data.media.0.type', 'image');
+        $this->api('POST', "$path/publish", ['version' => 10], $t)->assertOk();
+        $this->api('GET', "destinations/$id")->assertJsonPath('data.media.0.type', 'video');
+        $this->api('POST', "moderation/catalog/assets/$asset/restrict", ['reason' => 'Uji pembatasan aset'], $a)->assertNoContent();
+        $this->api('GET', "media/$asset/content")->assertNotFound();
+        $this->api('GET', "destinations/$id")->assertJsonCount(1,'data.media');
+        $this->api('POST',"$path/publish",['version' => 11],$t)->assertUnprocessable();
     }
 }

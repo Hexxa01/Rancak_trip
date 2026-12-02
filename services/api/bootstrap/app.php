@@ -37,7 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 return null;
             }
             $status = $e->getStatusCode();
-            if (in_array($status, [403, 404], true) && $request->user() && $request->is('api/v1/partner/organizations/*', 'wisata/api/partner/organizations/*')) {
+            if (in_array($status, [403, 404], true) && $request->user() && $request->is('api/v1/partner/organizations/*', 'wisata/api/partner/organizations/*', '*/umkm/organizations/*', '*/organizations/*/*/*/media')) {
                 $org = filter_var($request->route('organization'), FILTER_VALIDATE_INT);
                 if ($org && DB::table('organizations')->where('id', $org)->exists()) {
                     PartnerEvents::record($request, $org, 'akses_kelola_ditolak', details: ['outcome' => 'denied', 'http_status' => $status, 'requested_destination' => filter_var($request->route('destination'), FILTER_VALIDATE_INT) ?: null]);

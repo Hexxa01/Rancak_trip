@@ -1,10 +1,14 @@
 <?php
 
+use App\Models\MediaAsset;
 use App\Models\User;
 use App\Support\TravelerAccess;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schedule;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use OTPHP\TOTP;
 
 Artisan::command('inspire', function () {
@@ -41,3 +45,27 @@ Artisan::command('rancak:mfa-super-admin {user : ID akun yang sudah diberi peran
 
     return 0;
 })->purpose('Konfigurasi autentikator untuk Super Admin yang sudah disetujui');
+
+Artisan::command('media:expire', function () {
+    $count = 0;
+    MediaAsset::where('status', 'uploading')->where('expires_at', '<', now())->eachById(function ($asset) use (&$count) {
+        DB::transaction(function () use ($asset, &$count) {
+            $item = MediaAsset::whereKey($asset->id)->where('status', 'uploading')->lockForUpdate()->first();
+            if ($item) {
+                $objects = Storage::disk(config('media.disk'));
+                if ($objects->directoryExists('media/'.$item->id) && ! $objects->deleteDirectory('media/'.$item->id)) {
+                    throw new RuntimeException('Pembersihan unggahan belum berhasil.');
+                }$item->delete();
+                $count++;
+            }
+        });
+    }, 100);
+    $disk = Storage::disk('local');
+    foreach ($disk->directories('media-tmp') as $path) {
+        if (Str::isUuid(basename($path)) && filemtime($disk->path($path)) < now()->subDay()->timestamp && ! $disk->deleteDirectory($path)) {
+            throw new RuntimeException('Direktori kerja sementara belum dapat dibersihkan.');
+        }
+    }
+    $this->info("Sesi sementara kedaluwarsa: $count");
+});
+Schedule::command('media:expire')->hourly();

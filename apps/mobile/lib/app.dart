@@ -12,6 +12,7 @@ import 'shared/async_panel.dart';
 import 'features/destinations/domain/catalog.dart';
 import 'features/traveler/account_screen.dart';
 import 'features/partner/partner_screen.dart';
+import 'features/business/business_screen.dart';
 import 'features/traveler/traveler_api.dart';
 import 'features/traveler/trips_screen.dart';
 import 'features/traveler/recommendations_screen.dart';
@@ -57,6 +58,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         GoRoute(
           path: '/mitra/$mode',
           builder: (_, _) => PartnerScreen(mode, key: ValueKey(mode)),
+        ),
+      for (final mode in ['daftar', 'kelola', 'katalog'])
+        GoRoute(
+          path: '/usaha/$mode',
+          builder: (_, s) => BusinessScreen(
+            mode,
+            key: ValueKey(mode),
+            region: s.uri.queryParameters['region_id'],
+          ),
         ),
       GoRoute(path: '/profil', builder: (_, _) => const ProfileScreen()),
       GoRoute(
@@ -110,6 +120,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               : '/access-denied';
         },
         builder: (_, state) => switch (state.pathParameters['role']) {
+          'UMKM' => const BusinessScreen('kelola'),
           'POKDARWIS' => const PartnerScreen('kelola'),
           'SUPER_ADMIN' => const PartnerScreen('moderasi'),
           _ => DashboardScreen(AppRole.fromCode(state.pathParameters['role'])!),

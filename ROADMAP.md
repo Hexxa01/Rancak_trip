@@ -10,3 +10,5 @@
 | 6 | Uji perangkat dan keamanan, aksesibilitas, kinerja, pemulihan cadangan, kesiapan rilis dan UAT |
 
 Setiap fase memerlukan permintaan tersendiri. Akun mitra yang memenuhi persyaratan dapat menerbitkan konten sendiri. Penangguhan organisasi dan pembatasan konten tetap berlaku setelah perubahan pemilik.
+
+Rincian implementasi media dan katalog UMKM terdapat pada [serah terima Fase 4](docs/handoff/PHASE_04.md). Status pengujian dicatat terpisah dari publikasi Git. Fase 5 dan 6 tetap terjadwal.

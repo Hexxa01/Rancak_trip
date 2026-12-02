@@ -16,7 +16,7 @@ class TravelerAccess
     {
         return DB::table('user_roles as grant')
             ->join('roles', 'roles.id', '=', 'grant.role_id')
-            ->where('grant.user_id', $user->id)->where(fn (Builder $q) => $q->where('grant.status', 'APPROVED')->orWhere(fn (Builder $partner) => $partner->where('roles.code', 'POKDARWIS')->where('grant.status', 'ACTIVE')))
+            ->where('grant.user_id', $user->id)->where(fn (Builder $q) => $q->where('grant.status', 'APPROVED')->orWhere(fn (Builder $partner) => $partner->whereIn('roles.code', ['POKDARWIS', 'UMKM'])->where('grant.status', 'ACTIVE')))
             ->whereIn('roles.code', self::ROLES)
             ->where(function (Builder $query) {
                 $query->where(function (Builder $unscoped) {

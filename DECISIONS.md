@@ -9,3 +9,9 @@ ID destinasi dan referensi favorit serta itinerary tetap stabil. Data publik ada
 Google Maps tetap menjadi penyedia lokasi. Lingkungan tanpa kunci menggunakan koordinat dan petunjuk arah eksternal. Pengaktifan layanan berbayar memerlukan keputusan terpisah.
 
 Lihat [serah terima Fase 3](docs/handoff/PHASE_03.md).
+
+## Fase 4 · Katalog dan media
+
+- Pustaka aset berada dalam cakupan organisasi dan satu induk. Posisi, teks alternatif dan sampul disimpan per revisi agar perubahan draf tidak memengaruhi galeri publik.
+- Gunakan Laravel Filesystem dengan disk lokal privat pada pengembangan dan adapter S3 untuk storage kompatibel. Antrean PostgreSQL dan FFmpeg memproses turunan. Berkas sumber selalu privat.
+- Profil dan produk memakai satu model entri berversi dengan jenis eksplisit dan pemeriksaan visibilitas induk. Kontak eksternal dan harga bersifat informatif. Onboarding serta publikasi UMKM dilakukan mandiri. Moderasi pascapublikasi memerlukan MFA, alasan dan audit.

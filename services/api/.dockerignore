@@ -2,3 +2,6 @@ vendor
 .env
 .git
 storage/logs/*
+
+storage/app/
+storage/framework/
