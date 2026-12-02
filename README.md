@@ -8,3 +8,6 @@ Flutter, Laravel dan PostgreSQL.
 - [Sistem desain](docs/UI_UX_DESIGN_SYSTEM.md)
 - [Panduan autentikasi dan fitur Wisatawan Fase 2](docs/handoff/PHASE_02.md)
 - [Kontrak API](contracts/openapi.json)
+
+- [Pengelolaan Pokdarwis dan moderasi Fase 3](docs/handoff/PHASE_03.md)
+- [Keputusan produk](DECISIONS.md) dan [peta jalan](ROADMAP.md)

@@ -14,6 +14,8 @@ return [
     |
     */
 
+    'maps' => ['browser_key' => env('GOOGLE_MAPS_BROWSER_KEY')],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

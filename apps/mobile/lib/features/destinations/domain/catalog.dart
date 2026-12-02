@@ -47,7 +47,8 @@ class Destination {
   final Region region;
   final Category category;
   final bool isDemo;
-  final String? reason, mapsUrl, updatedByRole;
+  final String? reason, mapsUrl, updatedByRole, contact, additionalCosts;
+  final num? latitude, longitude, price;
   final DateTime? updatedAt, estimatedReopenAt;
   final List<String> facilities;
   final List<OpeningHour> openingHours;
@@ -62,6 +63,11 @@ class Destination {
       status = json['operation_status'] as String,
       isDemo = json['is_demo'] as bool? ?? false,
       reason = json['status_reason'] as String?,
+      latitude = json['latitude'] as num?,
+      longitude = json['longitude'] as num?,
+      price = json['indicative_price_idr'] as num?,
+      contact = json['contact'] as String?,
+      additionalCosts = json['additional_costs'] as String?,
       mapsUrl = json['google_maps_url'] as String?,
       updatedByRole = json['status_updated_by_role'] as String?,
       updatedAt = DateTime.tryParse(json['status_updated_at'] as String? ?? ''),

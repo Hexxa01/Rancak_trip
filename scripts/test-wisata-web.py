@@ -98,6 +98,42 @@ with sync_playwright() as playwright:
     page.get_by_label("Sandi", exact=True).fill(new_password)
     page.locator("#page").get_by_role("button", name="Masuk", exact=True).click()
     expect(page.get_by_role("heading", name="Profil")).to_be_visible()
+    page.get_by_role("button", name="Daftar Pokdarwis").click()
+    page.get_by_label("Wilayah").select_option(index=1)
+    for label, value in [("Nama organisasi", "Kelompok uji"), ("Deskripsi", "Kelompok untuk pengujian"), ("Alamat", "Alamat uji"), ("Penanggung jawab", "Pengelola"), ("Telepon organisasi", "08110000000")]:
+        page.get_by_label(label, exact=True).fill(value)
+    page.get_by_role("button", name="Aktifkan Pokdarwis").click()
+    title = "Destinasi uji " + uuid4().hex[:8]
+    page.get_by_label("Nama destinasi").fill(title)
+    page.get_by_role("button", name="Buat draf").click()
+    page.get_by_label("Kategori", exact=True).select_option(index=1)
+    for label, value in [("Ringkasan", "Ringkasan pengujian"), ("Deskripsi lengkap", "Keterangan pengujian"), ("Alamat", "Alamat uji"), ("Lintang", "-0.91"), ("Bujur", "100.35")]:
+        page.get_by_label(label, exact=True).fill(value)
+    page.get_by_role("button", name="Simpan draf").click()
+    expect(page.get_by_role("link",name="Buka lokasi di Google Maps")).to_be_visible()
+    page.on("dialog", lambda dialog: dialog.accept())
+    page.get_by_role("button",name="Terbitkan draf tersimpan").click()
+    expect(page.get_by_text("Versi 3",exact=False)).to_be_visible()
+    record=context.request.get(f"{BASE}/api/v1/destinations",params={"search":title}).json()["data"][0]
+    with page.expect_popup() as popup:
+        page.get_by_role("button",name="Pilih pin lokasi").click()
+    picker=popup.value
+    picker.get_by_label("Lintang").fill("-1.25")
+    picker.get_by_role("button",name="Gunakan koordinat").click()
+    expect(page.get_by_label("Lintang",exact=True)).to_have_value("-1.25")
+    page.get_by_role("button",name="Simpan draf").click()
+    expect(page.get_by_role("link",name="Buka lokasi di Google Maps")).to_have_attribute("href",re.compile(".*-1.25.*"))
+    public=f"{BASE}/api/v1/destinations/{record['id']}"
+    assert context.request.get(public).json()["data"]["latitude"]==-0.91
+    page.get_by_role("button",name="Terbitkan draf tersimpan").click()
+    expect(page.get_by_text("Versi 5",exact=False)).to_be_visible()
+    assert context.request.get(public).json()["data"]["latitude"]==-1.25
+    page.get_by_label("Status operasional", exact=True).select_option("TEMPORARILY_CLOSED")
+    page.get_by_label("Alasan",exact=True).fill("Perawatan")
+    page.get_by_role("button",name="Simpan status").click()
+    expect(page.get_by_text("status_operasional_diubah",exact=False)).to_be_visible()
+    assert context.request.get(public).json()["data"]["operation_status"]=="TEMPORARILY_CLOSED"
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     browser.close()
 
-print("LULUS: akses tamu, CSRF, daftar, verifikasi, favorit, itinerary, pemulihan, keluar, reset, dan masuk kembali.")
+print("LULUS: akses tamu, CSRF, daftar, verifikasi, favorit, itinerary, pemulihan, keluar, reset, dan masuk kembali, onboarding Pokdarwis, penerbitan, pemilihan koordinat dan perubahan status.")

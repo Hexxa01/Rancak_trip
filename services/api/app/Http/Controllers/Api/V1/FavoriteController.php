@@ -28,7 +28,10 @@ class FavoriteController
     {
         DB::transaction(function () use ($request, $destination) {
             Destination::published()->sharedLock()->findOrFail($destination);
-            DB::table('favorites')->insertOrIgnore(['user_id' => $request->user()->id, 'destination_id' => $destination]);
+            $added = DB::table('favorites')->insertOrIgnore(['user_id' => $request->user()->id, 'destination_id' => $destination]);
+            if ($added) {
+                DB::table('destination_activity')->insert(['destination_id' => $destination, 'action' => 'favorit_ditambah']);
+            }
         });
 
         return ['data' => ['favorite' => true]];
@@ -36,7 +39,11 @@ class FavoriteController
 
     public function destroy(Request $request, int $destination)
     {
-        $this->favorites($request, $destination)->delete();
+        DB::transaction(function () use ($request, $destination) {
+            if ($this->favorites($request, $destination)->delete()) {
+                DB::table('destination_activity')->insert(['destination_id' => $destination, 'action' => 'favorit_dihapus']);
+            }
+        });
 
         return response()->noContent();
     }

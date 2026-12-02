@@ -1,2 +1,5 @@
-# FASE 5 — reviews, CS, admin and auditor
-Build reviews (not verified), abuse reports, support cases, mobile CS dashboard, mobile Admin Wilayah/Super Admin dashboards and mobile Auditor read-only with backend enforcement. Add activity logs/reporting. Test no privilege escalation, region scoping, auditor denied POST. Update PROGRESS.md and stop.
+# Fase 5
+
+Dashboard Super Admin, akun dan organisasi, moderasi setelah publikasi, laporan, pengaduan, ulasan, notifikasi, analitik, acara, berita, budaya dan audit. Verifikasi MFA, batas akses, perlindungan data dan alasan moderasi.
+
+Kerjakan hanya ketika fase ini diminta dan laporkan bukti pengujian.

@@ -63,6 +63,23 @@ class TestTraveler {
                 'active_role': role = (options.data as Json)['role'] as String,
               },
             },
+            ('GET', 'regions') => {
+              'data': [
+                {'id': 1, 'name': 'Kota Padang'},
+              ],
+            },
+            ('POST', 'partner/onboarding') => {
+              'data': {'id': 7},
+            },
+            ('GET', 'partner/organizations') => {
+              'data': [
+                {'id': 7, 'name': 'Kelompok Uji'},
+              ],
+            },
+            ('GET', 'partner/organizations/7/destinations?page=1') => {
+              'data': <Json>[],
+              'last_page': 1,
+            },
             ('GET', 'auth/me') => {'data': account},
             ('GET', 'me/favorites/1') => {
               'data': {'favorite': favorite},
@@ -185,6 +202,36 @@ void main() {
         await const FlutterSecureStorage().read(key: TravelerApi.key),
         isNull,
       );
+    },
+  );
+
+  testWidgets(
+    'Pokdarwis mendaftar melalui profil dan membuka daftar destinasi organisasi',
+    (tester) async {
+      final server = TestTraveler();
+      await launch(tester, server, '/profil', signedIn: true);
+      await tap(tester, 'Daftar Pokdarwis');
+      final inputs = find.byType(TextFormField);
+      for (var i = 0; i < 5; i++) {
+        await tester.ensureVisible(inputs.at(i));
+        await tester.enterText(
+          inputs.at(i),
+          [
+            'Kelompok Uji',
+            'Wisata lokal',
+            'Alamat uji',
+            'Penanggung jawab',
+            '08110000000',
+          ][i],
+        );
+      }
+      await tap(tester, 'Wilayah');
+      await tap(tester, 'Kota Padang');
+      await tap(tester, 'Aktifkan Pokdarwis');
+      expect(server.calls, contains(('POST', 'partner/onboarding')));
+      expect(server.role, 'POKDARWIS');
+      expect(find.text('Belum ada destinasi.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     },
   );
 

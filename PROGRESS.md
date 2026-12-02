@@ -108,3 +108,11 @@ Tanggal validasi: 2 Desember 2026 (Asia/Jakarta).
 - **Fase 6:** NOT STARTED.
 
 Tidak melanjutkan fase berikutnya tanpa persetujuan pengguna.
+
+## Fase 3 — Pokdarwis dan publikasi mandiri, 2 Desember 2026
+
+Implementasi dan pemeriksaan konfigurasi tanpa kunci peta lulus. Pokdarwis dapat mendaftar, menerbitkan destinasi dan memperbarui informasi operasional dari situs dan Flutter. Super Admin memakai MFA untuk memoderasi setelah konten terbit. Draf, histori, pembatasan konten dan penangguhan organisasi dipisahkan. ID lama, favorit dan perjalanan dipertahankan melalui dua migration maju.
+
+Laravel lulus 44 tes dengan 383 asersi. Flutter lulus analisis statis, 31 tes unit/widget dan dua uji integrasi langsung. Alur situs pada Chromium dan build Android debug lulus. Uji layanan Google Maps berkunci berstatus BLOCKED karena konfigurasi kunci kosong. Build iOS dan uji perangkat fisik masih terbuka.
+
+Lihat [serah terima](docs/handoff/PHASE_03.md), [hasil pengujian](docs/test-reports/PHASE_03.md), dan [cakupan Fase 4–6](ROADMAP.md).

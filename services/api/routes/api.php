@@ -12,5 +12,8 @@ Route::prefix('v1')->middleware('throttle:120,1')->group(function () {
     Route::get('destinations', [CatalogController::class, 'index']);
     Route::get('destinations/recommendations', RecommendationController::class)->name('recommendations');
     require __DIR__.'/traveler.php';
+    require __DIR__.'/partner.php';
+    Route::get('destinations/map', [CatalogController::class, 'map']);
+    Route::post('destinations/{id}/contact', [CatalogController::class, 'contact'])->whereNumber('id');
     Route::get('destinations/{id}', [CatalogController::class, 'show']);
 });

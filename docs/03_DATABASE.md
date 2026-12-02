@@ -1,5 +1,9 @@
 # Data model / migrations baseline
 
+**Acuan aktif sejak 2 Desember 2026.** Ikuti [keputusan produk](../DECISIONS.md), [kontrak API](../contracts/openapi.json), [entitas dan alur penerbitan](handoff/PHASE_03.md) dan [peta jalan](../ROADMAP.md). Pokdarwis menerbitkan sendiri. Super Admin memoderasi setelah terbit. Peran aktif mencakup Wisatawan, Pokdarwis, UMKM dan Super Admin.
+
+## Catatan rancangan awal (historis)
+
 Semua tabel memiliki PK (UUID atau bigint konsisten), created_at/updated_at, indeks FK. DB PostgreSQL. `deleted_at` hanya jika dibutuhkan. Gunakan migrations Laravel + factories/test fixtures.
 
 |Tabel|Kolom utama|Catatan|

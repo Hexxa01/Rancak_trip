@@ -1,5 +1,9 @@
 # REST API contract — baseline `/api/v1`
 
+**Acuan aktif sejak 2 Desember 2026.** Ikuti [keputusan produk](../DECISIONS.md), [kontrak API](../contracts/openapi.json), [entitas dan alur penerbitan](handoff/PHASE_03.md) dan [peta jalan](../ROADMAP.md). Pokdarwis menerbitkan sendiri. Super Admin memoderasi setelah terbit. Peran aktif mencakup Wisatawan, Pokdarwis, UMKM dan Super Admin.
+
+## Catatan rancangan awal (historis)
+
 JSON: `{ "data": ..., "meta": ..., "message": ... }` untuk sukses, `{ "message": "...", "errors": {"field":["..."]}, "code":"..." }` error. HTTP 401 unauth, 403 forbidden, 404 no scope/leak resource, 422 validation, 409 conflict. Semua mutasi menggunakan access token dan validasi policy.
 
 ## Public

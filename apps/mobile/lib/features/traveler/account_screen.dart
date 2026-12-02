@@ -225,6 +225,11 @@ class ProfileScreen extends ConsumerWidget {
                 onPressed: () => context.go('/akun/login'),
               )
             else ...[
+              RancakButton(
+                label: 'Notifikasi akun',
+                outlined: true,
+                onPressed: () => context.push('/mitra/notifikasi'),
+              ),
               Text(user.email, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: RancakSpace.lg),
               TravelerAction(
@@ -273,7 +278,23 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ] else ...[
                 Text('Peran aktif: ${user.role ?? 'Belum dipilih'}'),
-                if (user.role != null && user.role != 'WISATAWAN')
+                if (user.role == 'WISATAWAN' &&
+                    !user.roles.any((r) => r['code'] == 'POKDARWIS'))
+                  RancakButton(
+                    label: 'Daftar Pokdarwis',
+                    onPressed: () => context.push('/mitra/daftar'),
+                  ),
+                if (user.role == 'POKDARWIS')
+                  RancakButton(
+                    label: 'Dashboard Pokdarwis',
+                    onPressed: () => context.push('/mitra/kelola'),
+                  ),
+                if (user.role == 'SUPER_ADMIN')
+                  RancakButton(
+                    label: 'Moderasi',
+                    onPressed: () => context.push('/mitra/moderasi'),
+                  ),
+                if (user.role == 'UMKM')
                   const Text(
                     'Pengelolaan untuk peran ini belum tersedia pada Fase 2.',
                   ),

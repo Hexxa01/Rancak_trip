@@ -17,12 +17,12 @@ class Destination extends Model
 
     protected function casts(): array
     {
-        return ['is_demo' => 'boolean', 'status_updated_at' => 'immutable_datetime', 'estimated_reopen_at' => 'immutable_datetime', 'latitude' => 'float', 'longitude' => 'float'];
+        return ['draft_content' => 'array', 'is_demo' => 'boolean', 'status_updated_at' => 'immutable_datetime', 'estimated_reopen_at' => 'immutable_datetime', 'latitude' => 'float', 'longitude' => 'float'];
     }
 
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('publication_status', 'PUBLISHED');
+        return $query->where('publication_status', 'PUBLISHED')->whereNotNull('published_version')->whereNull('moderation_reason')->whereHas('organization', fn (Builder $q) => $q->whereIn('verification_status', ['ACTIVE', 'APPROVED']));
     }
 
     public function region(): BelongsTo

@@ -84,6 +84,50 @@ class DetailScreen extends ConsumerWidget {
                 Text('Alamat', style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: RancakSpace.sm),
                 Text(d.address),
+                Text(
+                  d.price == null
+                      ? 'Harga belum diketahui'
+                      : 'Harga informatif Rp ${d.price}',
+                ),
+                if (d.additionalCosts != null) Text(d.additionalCosts!),
+                if (d.latitude != null && d.longitude != null)
+                  RancakButton(
+                    label: 'Petunjuk arah',
+                    onPressed: () => openMaps(
+                      context,
+                      'https://www.google.com/maps/dir/?api=1&destination=${d.latitude},${d.longitude}',
+                    ),
+                  ),
+                if (d.contact != null)
+                  RancakButton(
+                    label: 'Hubungi pengelola',
+                    onPressed: () async {
+                      final messenger = ScaffoldMessenger.of(context);
+                      try {
+                        await ref
+                            .read(travelerApiProvider)
+                            .request(
+                              'destinations/$id/contact',
+                              method: 'POST',
+                              authorized: false,
+                            );
+                        if (!await launchUrl(
+                          Uri(
+                            scheme: 'tel',
+                            path: d.contact!.replaceAll(RegExp('[^+0-9]'), ''),
+                          ),
+                        )) {
+                          throw StateError('telepon');
+                        }
+                      } catch (_) {
+                        messenger.showSnackBar(
+                          const SnackBar(
+                            content: Text('Kontak belum dapat dibuka.'),
+                          ),
+                        );
+                      }
+                    },
+                  ),
                 if (isAllowedMapsUrl(d.mapsUrl)) ...[
                   const SizedBox(height: RancakSpace.lg),
                   RancakButton(

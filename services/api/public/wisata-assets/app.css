@@ -21,3 +21,6 @@ small,.muted{color:#52615b}
 #status.error{color:var(--danger)}
 .skip{position:absolute;transform:translateY(-150%);background:var(--panel);padding:.5rem}
 .skip:focus{transform:translateY(0)}
+
+#map-canvas {height: min(60vh, 34rem); width: 100%}
+#points label, #points a {display: block; margin-block: .6rem}

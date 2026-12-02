@@ -108,6 +108,91 @@ void main() {
         records(records(saved['days']).first['stops']).single['destination_id'],
         destination,
       );
+      final region = records(
+        (await api.request('regions'))['data'],
+      ).first['id'];
+      final category = records(
+        (await api.request('categories'))['data'],
+      ).first['id'];
+      final result = await api.request(
+        'partner/onboarding',
+        method: 'POST',
+        body: {
+          'name': 'Pokdarwis Uji Flutter',
+          'description': 'Pengujian lokal',
+          'address': 'Alamat uji',
+          'region_id': region,
+          'contact_name': 'Pengelola uji',
+          'contact': '08110000000',
+        },
+      );
+      final org = result['data']['id'];
+      await restored.read(accountProvider.notifier).action('select-role', {
+        'role': 'POKDARWIS',
+      }, updateAccount: true);
+      final organizationDestinations =
+          'partner/organizations/$org/destinations';
+      final draft = await api.request(
+        organizationDestinations,
+        method: 'POST',
+        body: {
+          'content': {
+            'name': 'Uji Flutter $id',
+            'summary': 'Ringkasan uji',
+            'description': 'Deskripsi uji',
+            'address': 'Alamat uji',
+            'region_id': region,
+            'category_id': category,
+            'latitude': -0.9,
+            'longitude': 100.4,
+          },
+        },
+      );
+      final dest = draft['data']['id'];
+      await api.request(
+        '$organizationDestinations/$dest/publish',
+        method: 'POST',
+        body: {'version': 1},
+      );
+      expect(
+        (await api.request(
+          'destinations/$dest',
+          authorized: false,
+        ))['data']['name'],
+        'Uji Flutter $id',
+      );
+      await api.request(
+        '$organizationDestinations/$dest/draft',
+        method: 'POST',
+        body: {
+          'version': 2,
+          'content': {'latitude': -1.1},
+        },
+      );
+      expect(
+        (await api.request(
+          'destinations/$dest',
+          authorized: false,
+        ))['data']['latitude'],
+        -0.9,
+      );
+      await api.request(
+        '$organizationDestinations/$dest/publish',
+        method: 'POST',
+        body: {'version': 3},
+      );
+      expect(
+        (await api.request(
+          'destinations/$dest',
+          authorized: false,
+        ))['data']['latitude'],
+        -1.1,
+      );
+      await api.request(
+        '$organizationDestinations/$dest/archive',
+        method: 'POST',
+        body: {'version': 4},
+      );
       await restored.read(accountProvider.notifier).logout();
       expect(
         await const FlutterSecureStorage().read(key: TravelerApi.key),

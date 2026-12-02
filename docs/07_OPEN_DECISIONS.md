@@ -1,5 +1,9 @@
 # Keputusan final, default aman, dan hal yang bisa ditunda
 
+**Acuan aktif sejak 2 Desember 2026.** Ikuti [keputusan produk](../DECISIONS.md), [kontrak API](../contracts/openapi.json), [entitas dan alur penerbitan](handoff/PHASE_03.md) dan [peta jalan](../ROADMAP.md). Pokdarwis menerbitkan sendiri. Super Admin memoderasi setelah terbit. Peran aktif mencakup Wisatawan, Pokdarwis, UMKM dan Super Admin.
+
+## Catatan rancangan awal (historis)
+
 ## FINAL (sudah ditetapkan pengguna)
 - Greenfield progress NOL; Flutter Android **dan** iOS; Laravel API; dashboard semua role pada mobile Flutter; seluruh Sumatera Barat; data DEMO + input admin; persetujuan admin untuk konten penting.
 - Penghapusan reservasi/booking/transaksi, penginapan, transportasi, Finance, Moderator Konten.

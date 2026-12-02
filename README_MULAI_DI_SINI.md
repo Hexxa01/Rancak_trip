@@ -1,5 +1,9 @@
 # RANCAK TRIP — CODEX BUILD KIT v3.0 (START FROM ZERO)
 
+**Acuan aktif sejak 2 Desember 2026.** Ikuti [keputusan produk](DECISIONS.md), [kontrak API](contracts/openapi.json), [entitas dan alur penerbitan](docs/handoff/PHASE_03.md) dan [peta jalan](ROADMAP.md). Pokdarwis menerbitkan sendiri. Super Admin memoderasi setelah terbit. Peran aktif mencakup Wisatawan, Pokdarwis, UMKM dan Super Admin.
+
+## Catatan rancangan awal (historis)
+
 **Status kode saat paket dibuat: NOL.** Paket ini bukan source code aplikasi yang sudah berfungsi; paket ini adalah instruksi lengkap agar Codex membuat source code Flutter + Laravel dari repository kosong.
 
 ## Keputusan final pengguna (16 Nov 2026)
