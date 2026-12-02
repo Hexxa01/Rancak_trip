@@ -80,6 +80,16 @@ repo; `.env`, vendor, build, cache dan local.properties diabaikan Git.
    role switching, scoped authorization, status update+history+audit, approval dan
    media tidak dipaksakan masuk fase ini; implementasi mengikuti fase berikutnya.
 
+## Tahap UI/UX — sistem desain dan standar tampilan
+
+Tanggal validasi: 2 Desember 2026 (Asia/Jakarta).
+
+- **DONE** — Audit seluruh tampilan Flutter Fase 1. Tema Material 3 Modern Minangkabau Tourism, token warna dan tata letak, serta Plus Jakarta Sans lokal diterapkan pada Beranda, Jelajah, Detail, pesan sistem, dan pratinjau delapan dashboard.
+- **DONE** — Tombol, pencarian, pilihan filter, kartu destinasi, status manual, dan panel memuat/gagal/kosong memakai komponen bersama. Rute, pembatasan akses, dan operasi katalog tetap mengikuti Fase 1.
+- **DONE** — [Dokumentasi sistem desain](docs/UI_UX_DESIGN_SYSTEM.md) mencatat audit, pola responsif, struktur navigasi delapan peran, dan rancangan layar Fase 2–6.
+- **DONE** — `flutter analyze` bersih. `flutter test --reporter expanded` lulus 26 tes, termasuk tiga skenario ukuran layar dengan skala teks 1,6×. Uji katalog Flutter melalui Laravel dan PostgreSQL lulus 1 tes. Regresi backend lulus 32 tes (152 asersi).
+- **PARTIAL** — Validasi platform. Tata letak diperiksa dengan pengujian widget pada beberapa ukuran layar dan teks diperbesar. Pemeriksaan langsung pada perangkat Android dan iOS belum dijalankan.
+
 ## Fase selanjutnya
 
 - **Fase 2:** NOT STARTED.

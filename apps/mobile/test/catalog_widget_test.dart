@@ -151,6 +151,52 @@ void main() {
     expect(find.text('Detail destinasi'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+  for (final (size, platform) in [
+    (const Size(320, 568), 'potret ringkas'),
+    (const Size(844, 390), 'lanskap'),
+    (const Size(1024, 768), 'tablet'),
+  ]) {
+    testWidgets('layar $platform dapat digulir dengan teks diperbesar', (
+      tester,
+    ) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      await open(tester, FakeCatalog(), '/');
+      final explore = find.text('Jelajahi destinasi');
+      await tester.scrollUntilVisible(
+        explore,
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(explore);
+      await tester.pumpAndSettle();
+      expect(find.text('Jelajah destinasi'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      final destination = find.text('[DEMO] Taman Imajinasi');
+      await tester.scrollUntilVisible(
+        destination,
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(destination);
+      await tester.pumpAndSettle();
+      expect(find.text('Detail destinasi'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Fasilitas'),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
   for (final role in AppRole.values) {
     testWidgets('${role.label} mobile shell is explicitly preview only', (
       tester,

@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
 
+import 'design/components.dart';
+import 'design/theme.dart';
+
 class LoadingPanel extends StatelessWidget {
   const LoadingPanel({super.key});
+
   @override
-  Widget build(BuildContext context) => const Center(
-    child: Padding(
-      padding: EdgeInsets.all(32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircularProgressIndicator(),
-          SizedBox(height: 16),
-          Text('Memuat data…'),
-        ],
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: const Center(
+      child: Padding(
+        padding: EdgeInsets.all(RancakSpace.xl),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(),
+            SizedBox(height: RancakSpace.md),
+            Text('Memuat data…'),
+          ],
+        ),
       ),
     ),
   );
@@ -26,28 +33,51 @@ class MessagePanel extends StatelessWidget {
     this.message, {
     super.key,
     this.onRetry,
-    this.icon = Icons.info_outline,
+    this.icon = RancakIcon.info,
   });
+
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 40),
-          const SizedBox(height: 12),
-          Text(message, textAlign: TextAlign.center),
-          if (onRetry != null) ...[
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: onRetry,
-              icon: const Icon(Icons.refresh),
-              label: const Text('Coba lagi'),
+  Widget build(BuildContext context) {
+    final isError = onRetry != null;
+    return Semantics(
+      liveRegion: true,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 440),
+          child: Padding(
+            padding: const EdgeInsets.all(RancakSpace.lg),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  isError ? RancakIcon.error : icon,
+                  color: isError ? RancakColor.error : RancakColor.primary,
+                  size: 32,
+                ),
+                const SizedBox(height: RancakSpace.sm),
+                Text(message, textAlign: TextAlign.center),
+                if (onRetry != null) ...[
+                  const SizedBox(height: RancakSpace.md),
+                  RancakButton(
+                    label: 'Coba lagi',
+                    icon: RancakIcon.retry,
+                    onPressed: onRetry,
+                  ),
+                ],
+              ],
             ),
-          ],
-        ],
+          ),
+        ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class EmptyPanel extends StatelessWidget {
+  const EmptyPanel(this.message, {this.icon = RancakIcon.empty, super.key});
+  final String message;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => MessagePanel(message, icon: icon);
 }

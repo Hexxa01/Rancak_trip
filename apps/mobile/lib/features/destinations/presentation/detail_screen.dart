@@ -5,6 +5,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../domain/catalog.dart';
 import '../data/catalog_repository.dart';
 import '../../../shared/async_panel.dart';
+import '../../../shared/design/components.dart';
+import '../../../shared/design/theme.dart';
 import 'status_panel.dart';
 
 class DetailScreen extends ConsumerWidget {
@@ -35,7 +37,7 @@ class DetailScreen extends ConsumerWidget {
       title: const Text('Detail destinasi'),
       leading: IconButton(
         tooltip: 'Kembali ke jelajah',
-        icon: const Icon(Icons.arrow_back),
+        icon: const Icon(RancakIcon.back),
         onPressed: () {
           if (context.canPop()) {
             context.pop();
@@ -46,6 +48,7 @@ class DetailScreen extends ConsumerWidget {
       ),
     ),
     body: SafeArea(
+      top: false,
       child: ref
           .watch(destinationProvider(id))
           .when(
@@ -56,56 +59,64 @@ class DetailScreen extends ConsumerWidget {
                   : 'Tidak dapat memuat detail destinasi.',
               onRetry: () => ref.invalidate(destinationProvider(id)),
             ),
-            data: (d) => ListView(
-              padding: const EdgeInsets.all(20),
+            data: (d) => RancakPageList(
               children: [
-                if (d.isDemo) const Chip(label: Text('DEMO · Data fiktif')),
-                const SizedBox(height: 16),
+                if (d.isDemo)
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: RancakTag(
+                      'DEMO · Data fiktif',
+                      background: RancakColor.goldTint,
+                      foreground: RancakColor.goldInk,
+                    ),
+                  ),
+                const SizedBox(height: RancakSpace.lg),
                 Text(d.name, style: Theme.of(context).textTheme.headlineMedium),
-                const SizedBox(height: 8),
+                const SizedBox(height: RancakSpace.sm),
                 Text('${d.region.name} · ${d.category.name}'),
-                const SizedBox(height: 20),
+                const SizedBox(height: RancakSpace.lg),
                 StatusPanel(d),
-                const SizedBox(height: 20),
+                const SizedBox(height: RancakSpace.lg),
                 Text(d.description),
-                const SizedBox(height: 24),
+                const SizedBox(height: RancakSpace.xl),
                 Text('Alamat', style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: 8),
+                const SizedBox(height: RancakSpace.sm),
                 Text(d.address),
                 if (isAllowedMapsUrl(d.mapsUrl)) ...[
-                  const SizedBox(height: 16),
-                  FilledButton.icon(
+                  const SizedBox(height: RancakSpace.lg),
+                  RancakButton(
                     onPressed: () => openMaps(context, d.mapsUrl!),
-                    icon: const Icon(Icons.map_outlined),
-                    label: const Text('Buka Google Maps'),
+                    icon: RancakIcon.map,
+                    label: 'Buka Google Maps',
                   ),
                 ],
-                const SizedBox(height: 24),
+                const SizedBox(height: RancakSpace.xl),
                 Text('Jam buka', style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: 8),
+                const SizedBox(height: RancakSpace.sm),
                 if (d.openingHours.isEmpty)
                   const Text('Jam buka belum tersedia.')
                 else
                   ...d.openingHours.map((h) => Text(h.label)),
-                const SizedBox(height: 24),
+                const SizedBox(height: RancakSpace.xl),
                 Text(
                   'Fasilitas',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: RancakSpace.sm),
                 if (d.facilities.isEmpty)
                   const Text('Fasilitas belum tersedia.')
                 else
                   Wrap(
-                    spacing: 8,
+                    spacing: RancakSpace.sm,
+                    runSpacing: RancakSpace.xs,
                     children: d.facilities
                         .map((f) => Chip(label: Text(f)))
                         .toList(),
                   ),
-                const SizedBox(height: 24),
-                const MessagePanel(
+                const SizedBox(height: RancakSpace.xl),
+                const EmptyPanel(
                   'Belum ada media yang dipublikasikan.',
-                  icon: Icons.photo_library_outlined,
+                  icon: RancakIcon.gallery,
                 ),
               ],
             ),

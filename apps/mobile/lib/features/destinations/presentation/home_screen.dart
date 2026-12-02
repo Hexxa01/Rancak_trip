@@ -2,104 +2,139 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/design/components.dart';
+import '../../../shared/design/theme.dart';
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: const Text('Rancak Trip'),
-      actions: [
-        const Padding(
-          padding: EdgeInsets.only(right: 16),
-          child: Chip(label: Text('Tamu')),
+      actions: const [
+        Padding(
+          padding: EdgeInsets.only(right: RancakSpace.lg),
+          child: RancakTag('Tamu'),
         ),
       ],
     ),
-    body: SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(24),
-            ),
+    body: RancakPageList(
+      children: [
+        const _WelcomeCard(),
+        const SizedBox(height: RancakSpace.xl),
+        Text(
+          '19 kabupaten dan kota',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: RancakSpace.sm),
+        const Text(
+          'Cari berdasarkan wilayah, kategori, dan status operasional yang diperbarui manual oleh pengelola.',
+        ),
+        const SizedBox(height: RancakSpace.xl),
+        const Card(
+          child: Padding(
+            padding: EdgeInsets.all(RancakSpace.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.landscape_outlined, size: 64),
-                const SizedBox(height: 24),
+                RancakTag(
+                  'Lingkungan DEMO',
+                  background: RancakColor.goldTint,
+                  foreground: RancakColor.goldInk,
+                ),
+                SizedBox(height: RancakSpace.sm),
                 Text(
-                  'Kenali ranah Minang',
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Jelajahi informasi destinasi di seluruh Sumatera Barat.',
-                ),
-                const SizedBox(height: 24),
-                FilledButton.icon(
-                  onPressed: () => context.go('/explore'),
-                  icon: const Icon(Icons.explore_outlined),
-                  label: const Text('Jelajahi destinasi'),
+                  'Seluruh destinasi awal adalah data fiktif untuk pengujian.',
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 24),
+        ),
+        if (kDebugMode) ...[
+          const SizedBox(height: RancakSpace.lg),
+          RancakButton(
+            outlined: true,
+            onPressed: () => context.push('/preview/roles'),
+            label: 'Pratinjau dashboard fase 1',
+          ),
+        ],
+      ],
+    ),
+    bottomNavigationBar: const GuestNavigation(0),
+  );
+}
+
+class _WelcomeCard extends StatelessWidget {
+  const _WelcomeCard();
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const BoxDecoration(
+      color: RancakColor.primary,
+      borderRadius: RancakRadius.hero,
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(RancakSpace.xl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const CustomPaint(size: Size(104, 24), painter: _GonjongLine()),
+          const SizedBox(height: RancakSpace.md),
           Text(
-            '19 kabupaten dan kota',
-            style: Theme.of(context).textTheme.titleLarge,
+            'Kenali ranah Minang',
+            style: Theme.of(
+              context,
+            ).textTheme.headlineLarge?.copyWith(color: Colors.white),
           ),
-          const SizedBox(height: 8),
-          const Text(
-            'Cari berdasarkan wilayah, kategori, dan status operasional yang diperbarui manual oleh pengelola.',
+          const SizedBox(height: RancakSpace.sm),
+          Text(
+            'Jelajahi informasi destinasi di seluruh Sumatera Barat.',
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: Colors.white),
           ),
-          const SizedBox(height: 24),
-          const Card(
-            child: Padding(
-              padding: EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Lingkungan DEMO',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    'Seluruh destinasi awal adalah data fiktif untuk pengujian. Bukan referensi perjalanan nyata.',
-                  ),
-                ],
+          const SizedBox(height: RancakSpace.lg),
+          Theme(
+            data: Theme.of(context).copyWith(
+              colorScheme: Theme.of(context).colorScheme.copyWith(
+                primary: RancakColor.accent,
+                onPrimary: RancakColor.ink,
               ),
             ),
-          ),
-          if (kDebugMode) ...[
-            const SizedBox(height: 16),
-            OutlinedButton(
-              onPressed: () => context.push('/preview/roles'),
-              child: const Text('Pratinjau dashboard fase 1'),
+            child: RancakButton(
+              onPressed: () => context.go('/explore'),
+              icon: RancakIcon.explore,
+              label: 'Jelajahi destinasi',
             ),
-          ],
+          ),
         ],
       ),
     ),
-    bottomNavigationBar: NavigationBar(
-      selectedIndex: 0,
-      onDestinationSelected: (i) {
-        if (i == 1) context.go('/explore');
-      },
-      destinations: const [
-        NavigationDestination(
-          icon: Icon(Icons.home_outlined),
-          label: 'Beranda',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.explore_outlined),
-          label: 'Jelajah',
-        ),
-      ],
-    ),
   );
+}
+
+class _GonjongLine extends CustomPainter {
+  const _GonjongLine();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(1, 2)
+      ..quadraticBezierTo(13, 23, 35, 16)
+      ..quadraticBezierTo(46, 12, 52, 3)
+      ..quadraticBezierTo(58, 12, 69, 16)
+      ..quadraticBezierTo(91, 23, 103, 2);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = RancakColor.accent
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GonjongLine oldDelegate) => false;
 }

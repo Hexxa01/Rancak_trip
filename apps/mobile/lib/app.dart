@@ -9,6 +9,7 @@ import 'features/destinations/presentation/detail_screen.dart';
 import 'features/roles/domain/app_role.dart';
 import 'features/roles/presentation/dashboard_screen.dart';
 import 'shared/async_panel.dart';
+import 'shared/design/theme.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final session = ref.watch(sessionProvider);
@@ -77,17 +78,7 @@ class RancakApp extends ConsumerWidget {
     locale: const Locale('id', 'ID'),
     supportedLocales: const [Locale('id', 'ID')],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    theme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF176B5A),
-        brightness: Brightness.light,
-      ),
-      scaffoldBackgroundColor: const Color(0xFFF8FAF7),
-      inputDecorationTheme: const InputDecorationTheme(
-        border: OutlineInputBorder(),
-      ),
-    ),
+    theme: rancakTheme(),
     routerConfig: ref.watch(routerProvider),
   );
 }

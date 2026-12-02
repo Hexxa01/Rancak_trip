@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import '../../../shared/design/theme.dart';
 import '../domain/catalog.dart';
+import 'destination_card.dart';
 
 class StatusPanel extends StatelessWidget {
   final Destination destination;
@@ -16,19 +18,16 @@ class StatusPanel extends StatelessWidget {
           ).format(d.updatedAt!.toLocal());
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(RancakSpace.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              statusLabel(d.status),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            OperationalStatus(d.status),
             if (d.reason != null) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: RancakSpace.sm),
               Text(d.reason!),
             ],
-            const SizedBox(height: 8),
+            const SizedBox(height: RancakSpace.sm),
             const Text('Diperbarui manual oleh pengelola'),
             Text(time),
             if (d.estimatedReopenAt != null)
