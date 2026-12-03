@@ -157,17 +157,23 @@ class ItineraryController
     private function detail(object $plan): array
     {
         $days = DB::table('itinerary_days')->where('itinerary_id', $plan->id)->orderBy('date')->get(['id', 'date']);
-        $stops = DB::table('itinerary_stops as stop')->leftJoin('destinations as destination', function ($join) {
-            $join->on('stop.destination_id', '=', 'destination.id')->where('destination.publication_status', 'PUBLISHED');
-        })->whereIn('itinerary_day_id', $days->pluck('id'))->orderBy('position')->orderBy('stop.id')
-            ->get(['stop.*', 'destination.id as published_id']);
+        $stops = DB::table('itinerary_stops as stop')->leftJoinSub(Destination::published()->select('id', 'operation_status'), 'destination', 'stop.destination_id', '=', 'destination.id')
+            ->leftJoin('destinations as stored', 'stored.id', '=', 'stop.destination_id')->leftJoin('organizations as owner', 'stored.organization_id', '=', 'owner.id')
+            ->whereIn('itinerary_day_id', $days->pluck('id'))->orderBy('position')->orderBy('stop.id')
+            ->get(['stop.*', 'destination.id as published_id', 'destination.operation_status', 'stored.publication_status', 'stored.moderation_reason', 'owner.verification_status']);
+        foreach ($stops as $stop) {
+            if ($stop->published_id === null && ($stop->publication_status !== 'ARCHIVED' || $stop->moderation_reason !== null || ! in_array($stop->verification_status, ['ACTIVE', 'APPROVED'], true))) {
+                $stop->destination_name = 'Destinasi tidak tersedia';
+                $stop->price_idr = null;
+            }
+        }
         $warnings = [];
         $byDay = $stops->groupBy('itinerary_day_id');
         foreach ($days as $day) {
             $day->stops = $byDay->get($day->id, collect())->map(function ($row) {
                 return [
                     'id' => $row->id, 'destination_id' => $row->published_id, 'destination_name' => $row->destination_name,
-                    'available' => $row->published_id !== null, 'price_idr' => $row->price_idr,
+                    'operation_status' => $row->operation_status, 'available' => $row->published_id !== null, 'price_idr' => $row->price_idr,
                     'visit_time' => $row->visit_time ? substr($row->visit_time, 0, 5) : null,
                     'duration_minutes' => $row->duration_minutes, 'notes' => $row->notes,
                 ];
@@ -183,10 +189,19 @@ class ItineraryController
             }
         }
 
+        $alerts = array_map(fn ($day, $message) => ['date' => $day, 'message' => $message], array_keys($warnings), array_values($warnings));
+        foreach ($days as $day) {
+            foreach ($day->stops as $stop) {
+                if ($stop['operation_status'] && $stop['operation_status'] !== 'OPEN') {
+                    $alerts[] = ['date' => $day->date, 'message' => $stop['destination_name'].' sedang tutup.'];
+                }
+            }
+        }
+
         return [
             'id' => $plan->id, 'name' => $plan->name, 'start_date' => $plan->start_date, 'end_date' => $plan->end_date,
             'notes' => $plan->notes, 'version' => $plan->version, 'days' => $days, 'timezone' => 'Asia/Jakarta',
-            'warnings' => array_map(fn ($day, $message) => ['date' => $day, 'message' => $message], array_keys($warnings), array_values($warnings)),
+            'warnings' => $alerts,
             'known_cost_idr' => $stops->whereNotNull('price_idr')->isEmpty() ? null : $stops->sum('price_idr'),
             'unknown_price_count' => $stops->whereNull('price_idr')->count(),
         ];

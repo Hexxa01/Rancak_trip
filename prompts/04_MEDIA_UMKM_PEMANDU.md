@@ -1,2 +1,5 @@
-# FASE 4 — media + UMKM + pemandu
-Implement photo/video upload constraints, thumbnails, safe storage, video duration verification and processing states, mobile gallery capture/pick, admin approve/reject, public approved gallery with no autoplay. Add UMKM and guide profiles+info catalog with mobile partner dashboard, no orders. Test invalid files, review and permissions. Update PROGRESS.md and stop.
+# Fase 4
+
+Media foto/video, validasi ukuran, tipe dan durasi otomatis, penyimpanan privat, thumbnail, pemrosesan siap/gagal dan publikasi pemilik. Implementasikan onboarding mandiri UMKM, profil dan katalog informatif dengan moderasi setelah terbit. Pertahankan cakupan organisasi.
+
+Kerjakan hanya ketika fase ini diminta dan laporkan bukti pengujian.

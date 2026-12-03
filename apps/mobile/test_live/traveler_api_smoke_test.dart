@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'dart:convert';
+import 'package:dio/dio.dart';
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -108,6 +110,173 @@ void main() {
         records(records(saved['days']).first['stops']).single['destination_id'],
         destination,
       );
+      final region = records(
+        (await api.request('regions'))['data'],
+      ).first['id'];
+      final category = records(
+        (await api.request('categories'))['data'],
+      ).first['id'];
+      final result = await api.request(
+        'partner/onboarding',
+        method: 'POST',
+        body: {
+          'name': 'Pokdarwis Uji Flutter',
+          'description': 'Pengujian lokal',
+          'address': 'Alamat uji',
+          'region_id': region,
+          'contact_name': 'Pengelola uji',
+          'contact': '08110000000',
+        },
+      );
+      final org = result['data']['id'];
+      await restored.read(accountProvider.notifier).action('select-role', {
+        'role': 'POKDARWIS',
+      }, updateAccount: true);
+      final organizationDestinations =
+          'partner/organizations/$org/destinations';
+      final draft = await api.request(
+        organizationDestinations,
+        method: 'POST',
+        body: {
+          'content': {
+            'name': 'Uji Flutter $id',
+            'summary': 'Ringkasan uji',
+            'description': 'Deskripsi uji',
+            'address': 'Alamat uji',
+            'region_id': region,
+            'category_id': category,
+            'latitude': -0.9,
+            'longitude': 100.4,
+          },
+        },
+      );
+      final dest = draft['data']['id'];
+      await api.request(
+        '$organizationDestinations/$dest/publish',
+        method: 'POST',
+        body: {'version': 1},
+      );
+      expect(
+        (await api.request(
+          'destinations/$dest',
+          authorized: false,
+        ))['data']['name'],
+        'Uji Flutter $id',
+      );
+      await api.request(
+        '$organizationDestinations/$dest/draft',
+        method: 'POST',
+        body: {
+          'version': 2,
+          'content': {'latitude': -1.1},
+        },
+      );
+      expect(
+        (await api.request(
+          'destinations/$dest',
+          authorized: false,
+        ))['data']['latitude'],
+        -0.9,
+      );
+      await api.request(
+        '$organizationDestinations/$dest/publish',
+        method: 'POST',
+        body: {'version': 3},
+      );
+      expect(
+        (await api.request(
+          'destinations/$dest',
+          authorized: false,
+        ))['data']['latitude'],
+        -1.1,
+      );
+      await api.request(
+        '$organizationDestinations/$dest/archive',
+        method: 'POST',
+        body: {'version': 4},
+      );
+      await restored.read(accountProvider.notifier).action('select-role', {
+        'role': 'WISATAWAN',
+      }, updateAccount: true);
+      final usaha = (await api.request(
+        'umkm/onboarding',
+        method: 'POST',
+        body: {
+          'name': 'Usaha DEMO Flutter',
+          'category': 'kuliner',
+          'description': 'Katalog uji',
+          'address': 'Alamat uji',
+          'region_id': region,
+          'contact_name': 'Pengelola',
+          'contact': '08110000000',
+        },
+      ))['data']['id'];
+      await restored.read(accountProvider.notifier).action('select-role', {
+        'role': 'UMKM',
+      }, updateAccount: true);
+      final katalog = 'umkm/organizations/$usaha/entries';
+      final profil = records((await api.request(katalog))['data']).single['id'];
+      await api.request(
+        '$katalog/$profil/publish',
+        method: 'POST',
+        body: {'version': 1},
+      );
+      final produk = (await api.request(
+        katalog,
+        method: 'POST',
+        body: {'name': 'Produk DEMO Flutter'},
+      ))['data']['id'];
+      final bytes = base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAACXBIWXMAAAABAAAAAQBPJcTWAAAAJklEQVR4nO3NsQkAAAjAsH7u617hIASyp6ZbAoFAIBAIBAKB4EuwgJj8EH2xU44AAAAASUVORK5CYII=',
+      );
+      final asset = (await api.request(
+        'organizations/$usaha/entries/$produk/media',
+        method: 'POST',
+        body: {
+          'format': 'png',
+          'bytes': bytes.length,
+          'request_id': '00000000-0000-4000-8000-${id.padLeft(12, '0')}',
+        },
+      ))['data']['id'];
+      await api.dio.post(
+        'assets/$asset/upload',
+        data: FormData.fromMap({
+          'file': MultipartFile.fromBytes(bytes, filename: 'demo.png'),
+        }),
+        options: Options(headers: {'Authorization': 'Bearer ${api.token}'}),
+      );
+      var status = 'processing';
+      for (var i = 0; i < 60 && status == 'processing'; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        status = (await api.request('assets/$asset'))['data']['status'];
+      }
+      expect(status, 'ready');
+      await api.request(
+        '$katalog/$produk/draft',
+        method: 'POST',
+        body: {
+          'version': 1,
+          'content': {
+            'category': 'kuliner',
+            'availability': 'tersedia',
+            'description': 'Produk lokal',
+            'gallery': [
+              {'id': asset, 'cover': true, 'alt': 'Foto DEMO'},
+            ],
+          },
+        },
+      );
+      await api.request(
+        '$katalog/$produk/publish',
+        method: 'POST',
+        body: {'version': 2},
+      );
+      final publicProduct = (await api.request(
+        'businesses/$produk',
+        authorized: false,
+      ))['data'];
+      expect(records(publicProduct['gallery']).single['id'], asset);
+      expect(publicProduct['price_idr'], isNull);
       await restored.read(accountProvider.notifier).logout();
       expect(
         await const FlutterSecureStorage().read(key: TravelerApi.key),

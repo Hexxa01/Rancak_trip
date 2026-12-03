@@ -5,7 +5,7 @@ enum AppRole {
   pokdarwis('POKDARWIS', 'Pokdarwis', [
     'Destinasi Saya',
     'Status Operasional',
-    'Riwayat Pengajuan',
+    'Histori Publikasi',
   ]),
   umkm('UMKM', 'Mitra UMKM', ['Profil Usaha', 'Katalog Informasi']),
   guide('GUIDE', 'Pemandu Wisata', ['Profil Pemandu', 'Informasi Jasa']),

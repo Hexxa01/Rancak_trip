@@ -207,7 +207,7 @@ class TravelerPhaseTest extends TestCase
         $bad['days'][0]['stops'][0]['duration_minutes'] = 0;
         $this->callApi('POST', '/me/itineraries', $bad, $a)->assertUnprocessable();
         $result = $this->callApi('POST', '/me/itineraries', $plan, $a)
-            ->assertCreated()->assertJsonCount(2, 'data.days')->assertJsonCount(1, 'data.warnings')
+            ->assertCreated()->assertJsonCount(2, 'data.days')->assertJsonFragment(['message' => 'Ada waktu kunjungan yang tumpang tindih.'])
             ->assertJsonPath('data.known_cost_idr', 15000)->assertJsonPath('data.unknown_price_count', 1)->json('data');
         $path = '/me/itineraries/'.$result['id'];
         $this->callApi('GET', $path, token: $b)->assertNotFound();

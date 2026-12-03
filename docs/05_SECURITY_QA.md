@@ -1,5 +1,9 @@
 # Security, privacy, testing, Definition of Done
 
+**Acuan aktif sejak 2 Desember 2026.** Ikuti [keputusan produk](../DECISIONS.md), [kontrak API](../contracts/openapi.json), [entitas dan alur penerbitan](handoff/PHASE_03.md) dan [peta jalan](../ROADMAP.md). Pokdarwis menerbitkan sendiri. Super Admin memoderasi setelah terbit. Peran aktif mencakup Wisatawan, Pokdarwis, UMKM dan Super Admin.
+
+## Catatan rancangan awal (historis)
+
 ## Security invariants
 RBAC+tenant+region backend enforcement; scopes do not leak cross-region; multi-role active role explicit; least-privilege; passwords hashed, sessions revoked on logout; password reset tokens expire; secure token storage in Flutter. MFA Super Admin recommended before production; initial phase may stub enrollment UX but not claim security complete. HTTPS required in production, request throttling, input and HTML sanitization, safe image/video processing, upload antivirus/scan where infrastructure available, secret management, no PII in logs, audit approvals, privacy consent location optional.
 

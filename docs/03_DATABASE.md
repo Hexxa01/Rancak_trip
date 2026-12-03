@@ -1,5 +1,9 @@
 # Data model / migrations baseline
 
+**Acuan aktif sejak 2 Desember 2026.** Ikuti [keputusan produk](../DECISIONS.md), [kontrak API](../contracts/openapi.json), [entitas dan alur penerbitan](handoff/PHASE_03.md) dan [peta jalan](../ROADMAP.md). Pokdarwis menerbitkan sendiri. Super Admin memoderasi setelah terbit. Peran aktif mencakup Wisatawan, Pokdarwis, UMKM dan Super Admin.
+
+## Catatan rancangan awal (historis)
+
 Semua tabel memiliki PK (UUID atau bigint konsisten), created_at/updated_at, indeks FK. DB PostgreSQL. `deleted_at` hanya jika dibutuhkan. Gunakan migrations Laravel + factories/test fixtures.
 
 |Tabel|Kolom utama|Catatan|
@@ -35,3 +39,27 @@ Semua tabel memiliki PK (UUID atau bigint konsisten), created_at/updated_at, ind
 - Gunakan transaksi DB untuk review/publish, perbaiki race conditions.
 - Tidak boleh membuat tabel bookings/payments/accommodations/transports/refunds/ledgers/payouts/tickets/checkins.
 - Dokumentasikan pilihan implementation detail yang berbeda dari blueprint ini di `docs/ARCHITECTURE_DECISIONS_IMPLEMENTED.md`.
+
+## Media dan katalog Fase 4
+
+```mermaid
+erDiagram
+    ORGANIZATIONS ||--o{ BUSINESS_ENTRIES : memiliki
+    BUSINESS_ENTRIES ||--o{ BUSINESS_REVISIONS : menerbitkan
+    BUSINESS_ENTRIES ||--o{ BUSINESS_ACTIVITY : mencatat
+    ORGANIZATIONS ||--o{ MEDIA_ASSETS : mengelola
+    USERS ||--o{ MEDIA_ASSETS : mengunggah
+    DESTINATIONS o|--o{ MEDIA_ASSETS : galeri
+    BUSINESS_ENTRIES o|--o{ MEDIA_ASSETS : galeri
+```
+
+| Entitas atau kolom | Arti dan integritas |
+|---|---|
+| organizations | Kombinasi pendiri dan tipe unik. Memungkinkan satu pemilik mengelola satu Pokdarwis serta satu UMKM. |
+| business_entries | Satu profil per organisasi dan banyak produk. JSONB draft/published, versi, waktu publikasi, status, alasan pembatasan dan penghapusan logis. |
+| business_revisions | Snapshot terbit dengan kombinasi ID entri dan versi unik. |
+| media_assets | UUID aset, organisasi, pengunggah, tepat satu FK induk, UUID permintaan unik per pengguna, format, ukuran, dimensi, durasi, percobaan, waktu kedaluwarsa dan status. |
+| destinations.published_gallery | Daftar terurut ID media dan metadata presentasi dari revisi terbit. Data lama dengan nilai kosong menghasilkan galeri kosong. |
+| business_activity | Baris aktivitas view, telephone atau whatsapp per entri dan waktu. Tanpa nomor telepon pengunjung. |
+
+Migrasi `2026_12_04_000001_create_media_and_catalog` mempertahankan ID dan data lama. Rollback otomatis diblokir untuk menjaga histori. Gunakan cadangan terverifikasi untuk pemulihan.

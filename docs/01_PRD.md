@@ -1,5 +1,9 @@
 # Product Requirements — Rancak Trip 3.0 build baseline
 
+**Acuan aktif sejak 2 Desember 2026.** Ikuti [keputusan produk](../DECISIONS.md), [kontrak API](../contracts/openapi.json), [entitas dan alur penerbitan](handoff/PHASE_03.md) dan [peta jalan](../ROADMAP.md). Pokdarwis menerbitkan sendiri. Super Admin memoderasi setelah terbit. Peran aktif mencakup Wisatawan, Pokdarwis, UMKM dan Super Admin.
+
+## Catatan rancangan awal (historis)
+
 Sumber konsep: `reference/Laporan_Rancak_Trip_v2_2.docx`. Keputusan implementasi ini dibuat untuk memudahkan Codex; fitur yang tidak disebut adalah out-of-scope kecuali diperlukan secara teknis.
 
 ## Tujuan

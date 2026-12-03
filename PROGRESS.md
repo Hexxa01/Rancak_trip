@@ -102,9 +102,23 @@ Tanggal validasi: 2 Desember 2026 (Asia/Jakarta).
 ## Fase selanjutnya
 
 - **Fase 2:** PASS pada gerbang implementasi.
-- **Fase 3:** NOT STARTED.
-- **Fase 4:** NOT STARTED.
+- **Fase 3:** Gerbang implementasi lulus. Uji layanan peta berkunci dan iOS masih terbuka.
+- **Fase 4:** Gerbang implementasi lulus pada lingkungan pengembangan dan pengujian.
 - **Fase 5:** NOT STARTED.
 - **Fase 6:** NOT STARTED.
 
 Tidak melanjutkan fase berikutnya tanpa persetujuan pengguna.
+
+## Fase 3 — Pokdarwis dan publikasi mandiri, 2 Desember 2026
+
+Implementasi dan pemeriksaan konfigurasi tanpa kunci peta lulus. Pokdarwis dapat mendaftar, menerbitkan destinasi dan memperbarui informasi operasional dari situs dan Flutter. Super Admin memakai MFA untuk memoderasi setelah konten terbit. Draf, histori, pembatasan konten dan penangguhan organisasi dipisahkan. ID lama, favorit dan perjalanan dipertahankan melalui dua migration maju.
+
+Laravel lulus 44 tes dengan 383 asersi. Flutter lulus analisis statis, 31 tes unit/widget dan dua uji integrasi langsung. Alur situs pada Chromium dan build Android debug lulus. Uji layanan Google Maps berkunci berstatus BLOCKED karena konfigurasi kunci kosong. Build iOS dan uji perangkat fisik masih terbuka.
+
+Lihat [serah terima](docs/handoff/PHASE_03.md), [hasil pengujian](docs/test-reports/PHASE_03.md), dan [cakupan Fase 4–6](ROADMAP.md).
+
+## Fase 4 — Media dan ekosistem UMKM, 3 Desember 2026
+
+Pengelola dapat memproses foto dan video melalui antrean persisten, mengatur galeri draf serta menerbitkan revisi. UMKM dapat mendaftar mandiri, mengelola profil dan produk, melihat statistik serta menyediakan tautan kontak. Tamu dapat membuka katalog pada situs dan Flutter. Moderasi dengan MFA memeriksa ulang akses hingga URL turunan media.
+
+Backend lulus 51 tes dengan 635 asersi. Flutter lulus 33 tes unit/widget dan dua pengujian API langsung. Chromium, pemulihan pekerja, adapter S3 lokal, migrasi dan build Android debug lulus. Uji perangkat fisik, iOS dan konfigurasi storage produksi masih terbuka. Rincian tersedia dalam [laporan pengujian](docs/test-reports/PHASE_04.md) dan [serah terima](docs/handoff/PHASE_04.md).

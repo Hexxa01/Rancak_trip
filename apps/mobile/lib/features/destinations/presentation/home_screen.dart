@@ -26,6 +26,10 @@ class HomeScreen extends ConsumerWidget {
     body: RancakPageList(
       children: [
         const _WelcomeCard(),
+        RancakButton(
+          label: 'UMKM lokal',
+          onPressed: () => context.push('/usaha/katalog'),
+        ),
         const SizedBox(height: RancakSpace.xl),
         Text(
           '19 kabupaten dan kota',

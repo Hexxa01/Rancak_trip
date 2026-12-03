@@ -7,6 +7,7 @@ import '../../../shared/async_panel.dart';
 import '../../../shared/design/components.dart';
 import '../../../shared/design/theme.dart';
 import 'destination_card.dart';
+import '../../partner/location_picker.dart';
 
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});
@@ -44,6 +45,14 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       appBar: AppBar(
         title: const Text('Jelajah destinasi'),
         actions: [
+          IconButton(
+            tooltip: 'Peta destinasi',
+            icon: const Icon(Icons.map_outlined),
+            onPressed: () => openLocationMap(
+              context,
+              ref.read(apiClientProvider).options.baseUrl,
+            ),
+          ),
           IconButton(
             tooltip: 'Rekomendasi destinasi',
             icon: const Icon(Icons.auto_awesome_outlined),

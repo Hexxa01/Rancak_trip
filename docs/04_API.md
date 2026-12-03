@@ -1,5 +1,9 @@
 # REST API contract — baseline `/api/v1`
 
+**Acuan aktif sejak 2 Desember 2026.** Ikuti [keputusan produk](../DECISIONS.md), [kontrak API](../contracts/openapi.json), [entitas dan alur penerbitan](handoff/PHASE_03.md) dan [peta jalan](../ROADMAP.md). Pokdarwis menerbitkan sendiri. Super Admin memoderasi setelah terbit. Peran aktif mencakup Wisatawan, Pokdarwis, UMKM dan Super Admin.
+
+## Catatan rancangan awal (historis)
+
 JSON: `{ "data": ..., "meta": ..., "message": ... }` untuk sukses, `{ "message": "...", "errors": {"field":["..."]}, "code":"..." }` error. HTTP 401 unauth, 403 forbidden, 404 no scope/leak resource, 422 validation, 409 conflict. Semua mutasi menggunakan access token dan validasi policy.
 
 ## Public
@@ -16,8 +20,8 @@ JSON: `{ "data": ..., "meta": ..., "message": ... }` untuk sukses, `{ "message":
 - GET/POST `/partners/destinations`, GET/PATCH `/partners/destinations/{id}`, POST `/partners/destinations/{id}/submit`.
 - PATCH `/partners/destinations/{id}/operation-status` -> immediate persist+history+audit, reason mandatory for non-open.
 - PUT `/partners/destinations/{id}/maps` -> pending approval for published destination, support draft; frontend sanitizes but backend final validation.
-- POST `/partners/destinations/{id}/media` -> pending_review; DELETE `/partners/destinations/{id}/media/{mediaId}` -> archive/tombstone with permission; PATCH `/partners/destinations/{id}/media/{mediaId}` metadata/order.
-- CRUD `/partners/umkm/catalog`, `/partners/guides/services` own tenant; publish approval if content-important.
+- Untuk galeri destinasi, gunakan pustaka aset privat dan revisi terbit sesuai kontrak Fase 4.
+- UMKM menerbitkan profil dan produk mandiri melalui entri katalog.
 
 ## Admin mobile
 - GET `/admin/dashboard`, `/admin/approvals`, POST `/admin/approvals/{id}/approve`, POST `/admin/approvals/{id}/reject`; CRUD `/admin/regions` restricted Super Admin or safe-read; GET `/admin/reports`, PATCH `/admin/reports/{id}`; GET `/admin/users` and role grants restricted.
@@ -45,3 +49,23 @@ dapat dibaca pada `/api/v1`.
 - `GET /me/favorites` serta `GET|PUT|DELETE /me/favorites/{destination}`. `PUT` idempoten dan mewajibkan destinasi terbit.
 - `GET|POST /me/itineraries` serta `GET|PATCH|DELETE /me/itineraries/{itinerary}`. PATCH memuat versi dan susunan hari/persinggahan yang menggantikan agregat dalam satu transaksi.
 - `GET /destinations/recommendations`. Filter status bawaan `OPEN`, dengan wilayah, kategori, fasilitas, harga dan anggaran opsional.
+
+## Media dan UMKM
+
+Kontrak mesin berada di `contracts/openapi.json`. Semua jalur berikut berada di bawah `/api/v1`. Situs memakai sesi dan CSRF pada jalur privat `/wisata/api`.
+
+| Jalur | Fungsi |
+|---|---|
+| GET businesses, GET businesses/{entry} | Direktori dan detail terbit beserta galeri. |
+| POST businesses/{entry}/contact/{channel} | Telepon atau WhatsApp sesuai data profil. |
+| POST umkm/onboarding | Aktivasi mandiri oleh Wisatawan terverifikasi. |
+| GET umkm/organizations, GET umkm/organizations/{org}/analytics | Organisasi dan statistik dalam cakupan aktif. |
+| GET, POST umkm/organizations/{org}/entries | Daftar privat atau draf produk baru. |
+| GET umkm/organizations/{org}/entries/{entry} | Versi, draf, data terbit dan histori. |
+| POST …/entries/{entry}/{draft,publish,archive,delete} | Perubahan dengan versi yang diharapkan. Hapus hanya untuk produk. |
+| GET, POST organizations/{org}/{destinations,entries}/{id}/media | Daftar aset privat atau inisiasi unggah. |
+| POST assets/{uuid}/upload, GET assets/{uuid} | Unggah multipart dan periksa status. |
+| POST assets/{uuid}/{retry,remove} | Proses ulang atau hapus logis. |
+| GET assets/{uuid}/{thumbnail,content}, GET media/{uuid}/{thumbnail,content} | Pratinjau berotorisasi atau turunan publik dengan pemeriksaan visibilitas setiap kali. |
+| GET moderation/catalog/{assets,entries}, POST moderation/catalog/{assets,entries}/{id}/{restrict,restore} | Daftar moderasi dan tindakan dengan alasan, MFA dan audit. |
+| GET moderation/catalog/organizations/{org}/analytics | Statistik organisasi untuk Super Admin dengan MFA. |
