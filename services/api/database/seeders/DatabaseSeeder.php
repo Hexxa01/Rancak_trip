@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
             foreach (json_decode(file_get_contents(database_path('data/sumatera_barat_regions.json')), true, 512, JSON_THROW_ON_ERROR) as $row) {
                 Region::updateOrCreate(['regency_code' => $row['regency_code']], $row + ['province_id' => $province->id]);
             }
-            foreach (['WISATAWAN' => 'Wisatawan', 'POKDARWIS' => 'Pokdarwis', 'UMKM' => 'Mitra UMKM', 'GUIDE' => 'Pemandu Wisata', 'CS' => 'Operator CS', 'REGIONAL_ADMIN' => 'Admin Wilayah', 'SUPER_ADMIN' => 'Super Admin', 'AUDITOR' => 'Auditor'] as $code => $name) {
+            foreach (['WISATAWAN' => 'Wisatawan', 'POKDARWIS' => 'Pokdarwis', 'UMKM' => 'Mitra UMKM', 'SUPER_ADMIN' => 'Super Admin'] as $code => $name) {
                 Role::updateOrCreate(['code' => $code], ['name' => $name]);
             }
             foreach (['alam' => 'Alam', 'budaya' => 'Budaya', 'edukasi' => 'Edukasi'] as $slug => $name) {

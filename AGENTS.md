@@ -8,3 +8,5 @@ Baca README, DECISIONS, ROADMAP, PROGRESS, kontrak OpenAPI dan laporan fase terk
 - Fase media memakai JPEG/PNG/WebP hingga 10 MB atau MP4 hingga 100 MB dan 60 detik, validasi otomatis dan video tanpa autoplay. Katalog UMKM serta harga bersifat informatif.
 - Lindungi data aktual dan kredensial. Batasi data fiktif pada seed pengembangan/pengujian dan beri label DEMO. Dilarang menambah pemandu, booking, pembayaran, penginapan, transportasi, Finance atau marketplace transaksional.
 - Tulis migration aman, uji backend pada database terisolasi, jalankan analisis dan tes Flutter serta pemeriksaan platform yang tersedia. Catat perintah dan hasil aktual di PROGRESS dan laporan fase. Persetujuan diperlukan untuk tindakan destruktif, keputusan berisiko tinggi, biaya dan deployment.
+
+- Untuk pekerjaan rilis, pisahkan kelulusan QA, kompilasi platform, kesiapan beta dan persetujuan produksi. Gunakan database baru untuk latihan pemulihan. Simpan artefak build dan signing di luar Git.

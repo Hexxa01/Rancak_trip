@@ -19,3 +19,7 @@ Pengelola destinasi dan UMKM dapat mengunggah foto atau MP4, memeriksa hasil pem
 ## Administrasi dan ekosistem publik
 
 Halaman Informasi dan bantuan memuat acara, berita, budaya dan FAQ. Wisatawan dapat mengulas destinasi dan mengikuti pengaduan pribadi. Pengelola mitra dapat melihat aktivitas organisasi. Super Admin menangani laporan setelah publikasi pada dasbor dengan MFA. [Serah terima Fase 5](docs/handoff/PHASE_05.md) · [Hasil uji dan matriks modul](docs/test-reports/PHASE_05.md)
+
+## QA dan kesiapan rilis
+
+Lihat [status setiap gerbang](docs/release/RELEASE_READINESS_REPORT.md), [serah terima Fase 6](docs/handoff/PHASE_06.md), [hasil pengujian](docs/test-reports/PHASE_06.md), [panduan per peran](docs/user-guide/PANDUAN.md) dan [skenario UAT](docs/uat/UAT_TEST_CASES.md). Untuk menjalankan drill lokal gunakan skrip test-pemulihan.sh dan test-konkurensi.sh dari direktori scripts.

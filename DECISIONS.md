@@ -23,3 +23,7 @@ Lihat [serah terima Fase 3](docs/handoff/PHASE_03.md).
 - Super Admin harus memakai MFA aktif. Dasbor mendukung penangguhan dan pemulihan grant yang sebelumnya aktif. Akun sendiri dan akun dengan grant Super Admin dilindungi dari perubahan melalui panel tersebut.
 - Acara, berita, budaya dan FAQ berbagi penyimpanan revisi. Tampilan dan validasi dibedakan menurut jenis. Jadwal lokal menggunakan Asia/Jakarta.
 - Analitik menghitung kejadian aktual. Nilai tayangan dapat menghitung kunjungan berulang. Harga dan klik kontak bersifat informatif.
+
+## Verifikasi rilis Fase 6
+
+Build release Android membaca signing distribusi hanya dari konfigurasi privat lokal. Tanpa konfigurasi tersebut, kompilasi menghasilkan artefak unsigned untuk memeriksa toolchain. Endpoint distribusi dan kredensial harus diberikan oleh operator sebelum membangun kandidat yang akan dipasang. Workflow QA manual menghindari pemicu deployment atau biaya runner otomatis. Tidak ada perubahan model peran, persetujuan mitra, kebijakan publikasi maupun retensi data.

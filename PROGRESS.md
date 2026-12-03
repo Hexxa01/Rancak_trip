@@ -105,7 +105,7 @@ Tanggal validasi: 2 Desember 2026 (Asia/Jakarta).
 - **Fase 3:** Gerbang implementasi lulus. Uji layanan peta berkunci dan iOS masih terbuka.
 - **Fase 4:** Gerbang implementasi lulus pada lingkungan pengembangan dan pengujian.
 - **Fase 5:** Gerbang implementasi lulus. Rincian pengujian tersedia pada catatan Fase 5 di bawah.
-- **Fase 6:** NOT STARTED.
+- **Fase 6:** QA lokal lulus; distribusi, beta dan penerimaan produksi masih terbuka.
 
 Tidak melanjutkan fase berikutnya tanpa persetujuan pengguna.
 
@@ -128,3 +128,7 @@ Backend lulus 51 tes dengan 635 asersi. Flutter lulus 33 tes unit/widget dan dua
 Gerbang implementasi pada 3 Desember 2026 WIB lulus. Ditambahkan ulasan dan rating dengan pencegahan konflik kepentingan, laporan serta moderasi pascapublikasi, pengaduan privat, acara, berita, budaya, FAQ, analitik mitra/platform, administrasi akun, master, notifikasi dan audit. Lima migrasi aditif dijalankan pada pengujian kompatibilitas.
 
 Backend lulus 59 tes dengan 845 asersi. Flutter lulus analisis, 36 tes unit/widget dan dua tes HTTP langsung. Kedua alur Chromium lulus dan APK Android debug berhasil dibangun. Verifikasi perangkat fisik dan persiapan rilis merupakan pekerjaan Fase 6. [Laporan pengujian](docs/test-reports/PHASE_05.md) · [Serah terima](docs/handoff/PHASE_05.md)
+
+## Fase 6 — QA, keamanan dan kesiapan rilis
+
+Audit memverifikasi 19 modul aktif. Lima defect implementasi diperbaiki, termasuk Laravel dengan dua advisori serta signing Android yang sebelumnya memakai kunci debug untuk release. Regresi backend lulus 61 tes dengan 851 asersi. Flutter serta alur Chromium, pengujian konkurensi, validasi migrasi dan latihan pemulihan PostgreSQL/media dijalankan lokal. APK debug, APK release dan AAB berhasil dikompilasi. Release belum ditandatangani. Staging, iOS, perangkat, UAT dan persetujuan distribusi tetap terbuka. [Bukti pengujian](docs/test-reports/PHASE_06.md) · [penilaian A–D](docs/release/RELEASE_READINESS_REPORT.md).

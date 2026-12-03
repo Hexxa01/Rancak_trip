@@ -6,10 +6,12 @@ use App\Models\Destination;
 use App\Models\Region;
 use App\Models\Role;
 use App\Models\User;
+use App\Support\MediaGallery;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class PublicCatalogTest extends TestCase
@@ -22,6 +24,26 @@ class PublicCatalogTest extends TestCase
     {
         $this->assertSame('pgsql', DB::connection()->getDriverName());
         $this->getJson('/api/v1/health')->assertOk()->assertJsonPath('data.database', 'ok');
+    }
+
+    public function test_korelasi_dibuat_server_dan_berbeda_per_permintaan(): void
+    {
+        $first = $this->withHeader('X-Request-ID', 'uji')->getJson('/api/v1/health')->assertOk()->headers->get('X-Request-ID');
+        $this->assertTrue(Str::isUuid($first));
+        $second = $this->getJson('/api/v1/health')->assertOk()->headers->get('X-Request-ID');
+        $this->assertNotSame($first, $second);
+    }
+
+    public function test_galeri_kosong_tanpa_kueri_media(): void
+    {
+        DB::enableQueryLog();
+        DB::flushQueryLog();
+        try {
+            $this->assertSame([], MediaGallery::publicItems([]));
+            $this->assertSame([], DB::getQueryLog());
+        } finally {
+            DB::disableQueryLog();
+        }
     }
 
     public function test_health_failure_is_actionable_without_connection_details(): void
@@ -122,7 +144,7 @@ class PublicCatalogTest extends TestCase
         $this->assertSame($before, Destination::count());
         $this->assertSame(19, Region::count());
         $this->assertSame(0, User::count());
-        $this->assertSame(8, Role::count());
+        $this->assertSame(['POKDARWIS', 'SUPER_ADMIN', 'UMKM', 'WISATAWAN'], Role::orderBy('code')->pluck('code')->all());
     }
 
     public function test_database_enforces_reason_for_nonopen_status(): void

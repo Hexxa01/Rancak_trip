@@ -50,6 +50,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Detail destinasi'), findsOneWidget);
   });
+  testWidgets('Beranda ringkas mendukung teks besar dan label bantuan', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 600);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await open(tester, FakeCatalog(), '/');
+    expect(find.byTooltip('Informasi dan bantuan'), findsOneWidget);
+    final button = find.text('Jelajahi destinasi');
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text('Jelajah destinasi'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('catalog exposes loading state', (tester) async {
     final repo = FakeCatalog()..pending = Completer<DestinationPage>();
     await open(tester, repo, '/explore', settle: false);

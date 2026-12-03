@@ -116,7 +116,14 @@ function show(screen, options) {
     notice('');
     page.replaceChildren(element('p', 'Memuat…'));
     Promise.resolve(render(screen, options)).then(content => {
-        if (id === navigation) page.replaceChildren(content);
+        if (id === navigation) {
+            page.replaceChildren(content);
+            const heading = content.querySelector('h1');
+            if (heading) {
+                heading.tabIndex = -1;
+                heading.focus();
+            }
+        }
     }).catch(error => {
         if (id !== navigation) return;
         if (error.code === 401 && user) {

@@ -1,0 +1,5 @@
+# Verifikasi iOS
+
+Proyek Runner menetapkan bundle ID id.rancaktrip.rancakTrip dan deployment target 13.0. Info.plist menggunakan versi build Flutter. Kredensial sesi memakai Keychain melalui flutter_secure_storage. Lingkungan QA adalah Linux; build Xcode, simulator, perangkat, provisioning profile dan signing Apple belum diverifikasi.
+
+Pada Mac dengan Flutter yang sesuai lockfile, jalankan flutter doctor -v, flutter pub get --enforce-lockfile, flutter analyze dan flutter test. Kompilasi simulator memakai flutter build ios --simulator dan uji login, pemulihan sesi setelah restart, logout, galeri, pemilih berkas, kontak eksternal, rotasi layar, VoiceOver dan mode jaringan terputus. Pastikan host staging HTTPS dapat dicapai. Periksa izin minimum, signing team dan entitlement Keychain di Xcode. Build arsip dengan flutter build ipa --release --dart-define=API_BASE_URL=https://HOST_STAGING/api/v1 hanya setelah endpoint, profil dan kunci distribusi ditetapkan. Catat versi Xcode, perangkat, checksum arsip dan hasil UAT.
