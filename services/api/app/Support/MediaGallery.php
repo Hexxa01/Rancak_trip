@@ -51,6 +51,10 @@ class MediaGallery
 
     public static function publicItems(array $gallery): array
     {
+        if ($gallery === []) {
+            return [];
+        }
+
         $assets = MediaAsset::whereIn('id', array_column($gallery, 'id'))->where('status', 'ready')->whereNull('moderation_reason')->get()->keyBy('id');
         $items = [];
         foreach ($gallery as $item) {

@@ -15,3 +15,11 @@
 .DS_Store
 .idea/
 .vscode/
+
+*.p12
+*.p8
+*.mobileprovision
+*.aab
+*.apk
+*.ipa
+*.dump

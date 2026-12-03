@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\RequestCorrelation;
 use App\Http\Middleware\TravelerSession;
 use App\Support\PartnerEvents;
 use Illuminate\Foundation\Application;
@@ -13,13 +14,14 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(web: __DIR__.'/../routes/web.php', api: __DIR__.'/../routes/api.php', commands: __DIR__.'/../routes/console.php')
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prepend(RequestCorrelation::class);
         $middleware->alias(['traveler.session' => TravelerSession::class]);
         $middleware->trimStrings(except: ['password', 'password_confirmation']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->report(function (Throwable $error) {
-            if (request()->is('api/v1/auth/*', 'wisata/api/auth/*')) {
-                logger()->error('Permintaan akun gagal.', ['type' => $error::class]);
+            if (request()->is('api/*', 'wisata/api/*')) {
+                logger()->error('Permintaan API gagal.', ['type' => $error::class, 'route' => request()->route()?->uri()]);
 
                 return false;
             }

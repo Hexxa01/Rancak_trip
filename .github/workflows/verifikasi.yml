@@ -1,0 +1,46 @@
+name: Verifikasi Rancak Trip
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Siapkan konfigurasi pengujian sementara
+        run: |
+          cp services/api/.env.example services/api/.env
+          sed -i "s/^DB_PASSWORD=$/DB_PASSWORD=$(openssl rand -hex 24)/" services/api/.env
+          echo "LOCAL_UID=$(id -u)" >> services/api/.env
+          echo "LOCAL_GID=$(id -g)" >> services/api/.env
+      - name: Bangun lingkungan dan pasang dependensi terkunci
+        run: |
+          docker compose --env-file services/api/.env build api
+          docker compose --env-file services/api/.env up -d db
+          docker compose --env-file services/api/.env run --rm api composer install --no-interaction --prefer-dist
+          docker compose --env-file services/api/.env run --rm api php artisan key:generate
+      - name: Verifikasi backend, situs dan pemulihan
+        run: |
+          docker compose --env-file services/api/.env up -d api
+          docker compose --env-file services/api/.env exec -T api composer validate --strict
+          docker compose --env-file services/api/.env exec -T api composer audit --locked
+          docker compose --env-file services/api/.env exec -T api php artisan test
+          docker compose --env-file services/api/.env exec -T api php artisan view:cache
+          node --input-type=module --check < services/api/public/wisata-assets/app.js
+          bash scripts/test-migrasi-pokdarwis.sh
+          bash scripts/test-pemulihan.sh
+          bash scripts/test-konkurensi.sh
+  flutter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: ghcr.io/cirruslabs/flutter:3.44.0@sha256:46691e311715845de03a3ba4753a475476936805b29431b1f00f1816981033f8
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: flutter pub get --enforce-lockfile
+      - run: dart format --output=none --set-exit-if-changed lib test test_live
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub
