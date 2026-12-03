@@ -17,6 +17,7 @@ class RecommendationController
             'facility' => 'sometimes|string|max:80',
             'min_price' => 'sometimes|integer|min:0|max:2147483647',
             'max_price' => 'sometimes|integer|min:0|max:2147483647',
+            'min_rating' => 'sometimes|numeric|between:1,5',
             'budget' => 'sometimes|integer|min:0|max:2147483647',
             'status' => 'sometimes|in:OPEN,TEMPORARILY_CLOSED,UNDER_MAINTENANCE',
             'per_page' => 'sometimes|integer|min:1|max:50',
@@ -24,7 +25,7 @@ class RecommendationController
         if (isset($filters['min_price'], $filters['max_price']) && $filters['min_price'] > $filters['max_price']) {
             throw ValidationException::withMessages(['max_price' => 'Harga maksimum harus setidaknya sama dengan harga minimum.']);
         }
-        $query = Destination::published()->with(['region.province', 'category'])
+        $query = Destination::published()->withRatings($filters['min_rating'] ?? null)->with(['region.province', 'category'])
             ->where('operation_status', $filters['status'] ?? 'OPEN');
         if (isset($filters['region_id'])) {
             $query->where('region_id', $filters['region_id']);
@@ -40,6 +41,6 @@ class RecommendationController
             }
         }
 
-        return DestinationResource::collection($query->orderBy('name')->orderBy('id')->paginate($filters['per_page'] ?? 12)->withQueryString());
+        return DestinationResource::collection($query->orderByRaw('visible_reviews_avg_rating DESC NULLS LAST')->orderBy('name')->orderBy('id')->paginate($filters['per_page'] ?? 12)->withQueryString());
     }
 }

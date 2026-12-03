@@ -33,18 +33,18 @@ class CatalogController extends Controller
 
     public function categories()
     {
-        return response()->json(['data' => Category::orderBy('name')->get(['id', 'slug', 'name'])]);
+        return response()->json(['data' => Category::where('active', true)->orderBy('position')->orderBy('name')->get(['id', 'slug', 'name'])]);
     }
 
     public function facilities()
     {
-        return response()->json(['data' => Facility::orderBy('name')->get(['id', 'slug', 'name'])]);
+        return response()->json(['data' => Facility::where('active', true)->orderBy('position')->orderBy('name')->get(['id', 'slug', 'name'])]);
     }
 
     public function index(DestinationIndexRequest $request)
     {
         $input = $request->validated();
-        $query = Destination::published()->with(['region.province', 'category']);
+        $query = Destination::published()->withRatings($input['min_rating'] ?? null)->with(['region.province', 'category']);
         if (! empty($input['search'])) {
             $term = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], trim($input['search']));
             $query->where('name', 'ilike', '%'.$term.'%');
@@ -90,7 +90,7 @@ class CatalogController extends Controller
     {
         abort_unless(ctype_digit($id) && strlen($id) < 19, 404);
 
-        $dest = Destination::published()->with(['region.province', 'category', 'facilities', 'openingHours'])->findOrFail($id);
+        $dest = Destination::published()->withRatings()->with(['region.province', 'category', 'facilities', 'openingHours'])->findOrFail($id);
         DB::table('destination_activity')->insert(['destination_id' => $id, 'action' => 'detail_dilihat']);
 
         return new DestinationResource($dest);

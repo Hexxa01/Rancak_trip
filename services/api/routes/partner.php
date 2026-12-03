@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::post('partner/onboarding', [OrganizationController::class, 'onboard'])->middleware('traveler.session:WISATAWAN');
 Route::middleware('traveler.session')->group(function () {
     Route::get('notifications', [ModerationController::class, 'notifications']);
+    Route::put('notifications/read-all', [ModerationController::class, 'readAll']);
     Route::put('notifications/{id}/read', [ModerationController::class, 'read'])->whereNumber('id');
 });
 Route::prefix('partner/organizations')->middleware('traveler.session:POKDARWIS')->group(function () {

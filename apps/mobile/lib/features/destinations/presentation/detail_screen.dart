@@ -170,6 +170,10 @@ class DetailScreen extends ConsumerWidget {
                         .toList(),
                   ),
                 const SizedBox(height: RancakSpace.xl),
+                RancakButton(
+                  label: 'Ulasan wisatawan',
+                  onPressed: () => context.push('/ulasan/$id'),
+                ),
                 PublishedGallery(d.media),
                 RancakButton(
                   label: 'UMKM di wilayah ini',

@@ -18,7 +18,7 @@ class ExploreScreen extends ConsumerStatefulWidget {
 class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   final searchController = TextEditingController();
   String search = '';
-  int? regionId;
+  int? regionId, minRating;
   String? category, status;
   int page = 1;
   @override
@@ -36,6 +36,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     final filter = CatalogFilter(
       search: search,
       regionId: regionId,
+      minRating: minRating,
       category: category,
       status: status,
       page: page,
@@ -45,6 +46,21 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       appBar: AppBar(
         title: const Text('Jelajah destinasi'),
         actions: [
+          PopupMenuButton<int>(
+            tooltip: 'Rating minimum',
+            icon: Icon(minRating == null ? Icons.star_outline : Icons.star),
+            initialValue: minRating ?? 0,
+            onSelected: (value) =>
+                update(() => minRating = value == 0 ? null : value),
+            itemBuilder: (_) => [
+              const PopupMenuItem(value: 0, child: Text('Semua rating')),
+              for (var rating = 1; rating <= 5; rating++)
+                PopupMenuItem(
+                  value: rating,
+                  child: Text('Minimal $rating dari 5'),
+                ),
+            ],
+          ),
           IconButton(
             tooltip: 'Peta destinasi',
             icon: const Icon(Icons.map_outlined),

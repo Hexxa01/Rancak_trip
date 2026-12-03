@@ -15,6 +15,11 @@ class HomeScreen extends ConsumerWidget {
     appBar: AppBar(
       title: const Text('Rancak Trip'),
       actions: [
+        IconButton(
+          tooltip: 'Informasi dan bantuan',
+          icon: const Icon(Icons.help_outline),
+          onPressed: () => context.push('/informasi'),
+        ),
         Padding(
           padding: const EdgeInsets.only(right: RancakSpace.lg),
           child: RancakTag(

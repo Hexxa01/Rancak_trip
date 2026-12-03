@@ -1,3 +1,4 @@
+import '../ecosystem/ecosystem_screen.dart';
 import 'dart:math';
 import 'dart:io';
 import 'package:dio/dio.dart';
@@ -40,6 +41,19 @@ class PublishedGallery extends ConsumerWidget {
                 fit: BoxFit.cover,
                 errorBuilder: (_, _, _) =>
                     const Icon(Icons.broken_image_outlined),
+              ),
+              trailing: IconButton(
+                tooltip: 'Laporkan media',
+                icon: const Icon(Icons.flag_outlined),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => EcosystemScreen(
+                      mode: 'report',
+                      resourceType: 'media',
+                      resourceId: m['id'],
+                    ),
+                  ),
+                ),
               ),
               subtitle: m['cover'] == true ? const Text('Foto sampul') : null,
               title: Text(

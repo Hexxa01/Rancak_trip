@@ -1,3 +1,4 @@
+import '../ecosystem/ecosystem_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -115,6 +116,18 @@ class _BusinessScreen extends ConsumerState<BusinessScreen> {
             Text(d['description']),
             Text(d['address'] ?? d['category']),
             PublishedGallery(records(d['gallery'] ?? [])),
+            OutlinedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => EcosystemScreen(
+                    mode: 'report',
+                    resourceType: d['kind'],
+                    resourceId: d['id'].toString(),
+                  ),
+                ),
+              ),
+              child: const Text('Laporkan konten'),
+            ),
             if (d['kind'] == 'product')
               Text(
                 d['price_idr'] == null
@@ -241,6 +254,17 @@ class _BusinessScreen extends ConsumerState<BusinessScreen> {
     if (entry == null) {
       return Column(
         children: [
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => EcosystemScreen(
+                  mode: 'statistics',
+                  orgPath: 'umkm/organizations/$org/statistics',
+                ),
+              ),
+            ),
+            child: const Text('Statistik usaha'),
+          ),
           for (final o in orgs)
             OutlinedButton(
               onPressed: () => setState(() {

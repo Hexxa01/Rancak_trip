@@ -69,3 +69,20 @@ Kontrak mesin berada di `contracts/openapi.json`. Semua jalur berikut berada di 
 | GET assets/{uuid}/{thumbnail,content}, GET media/{uuid}/{thumbnail,content} | Pratinjau berotorisasi atau turunan publik dengan pemeriksaan visibilitas setiap kali. |
 | GET moderation/catalog/{assets,entries}, POST moderation/catalog/{assets,entries}/{id}/{restrict,restore} | Daftar moderasi dan tindakan dengan alasan, MFA dan audit. |
 | GET moderation/catalog/organizations/{org}/analytics | Statistik organisasi untuk Super Admin dengan MFA. |
+
+## Kontrak ekosistem Fase 5
+
+Spesifikasi mesin tersedia di `contracts/openapi.json` versi 0.5. Prefix aplikasi adalah `/api/v1`. Untuk operasi privat, situs menggunakan `/wisata/api` dengan sesi server dan CSRF. Flutter menggunakan sesi bearer. Parameter `page` berpangkal pada 1. Rute administrasi memverifikasi peran aktif serta MFA; rute organisasi memverifikasi keanggotaan di server.
+
+| Sumber daya | Operasi |
+|---|---|
+| Ulasan | `GET destinations/{id}/reviews`, `GET me/reviews`, `GET/PUT/DELETE me/destinations/{id}/review`. PUT menerima `rating` 1–5 dan `body` hingga 2000 karakter. Rating rata-rata dan jumlah terdapat di katalog, detail dan rekomendasi. Filter `min_rating` memakai nilai rata-rata. |
+| Laporan dan kasus | `GET/POST me/reports`, `GET/POST administration/cases`, `GET administration/cases/{id}`, `POST administration/cases/{id}/{action}` dan `GET administration/reviews`. UUID media dan ID numerik objek lain dikirim sebagai string dalam laporan. |
+| Pengaduan | `GET/POST me/tickets`, `GET me/tickets/{id}`, `POST me/tickets/{id}/updates`. Admin menggunakan padanan prefix `administration/tickets` untuk membaca dan menangani. |
+| Editorial | `GET editorial/{kind}` dan detail dengan ID. Nilai kind adalah event, news, culture, faq. Filter publik mencakup q, category, region_id serta from, until dan upcoming untuk acara. `GET help/contact` mengembalikan email bantuan atau null. |
+| Pengelola editorial | `GET/POST administration/editorial/{kind}`, detail dengan ID, lalu POST ke draft, publish atau archive dengan version. Draf menerima content. Daftar dan pembuatan sesi media melalui `administration/editorial-media/{id}`. Unggah dan pemrosesan menggunakan jalur aset Fase 4. Kategori dibaca melalui `editorial-categories/{kind}` dan dikelola melalui prefix administrasi. |
+| Akun dan master | Daftar/detail `administration/users`, tindakan suspend, restore, revoke, role-suspend dan role-restore. Tindakan peran memerlukan grant_id. Alasan wajib. Daftar/tulis `administration/master/{type}` untuk categories dan facilities. `GET/PUT administration/settings` untuk kontak bantuan. |
+| Pemeriksaan | Daftar/detail organisasi, destinasi, media dan entri melalui `moderation`. Pratinjau privat turunan siap melalui `moderation/catalog/assets/{asset}/preview/{variant}`. Riwayat lintas modul di `GET administration/audit`. |
+| Statistik dan notifikasi | `GET administration/overview` mendukung days dan region_id. `GET {partner,umkm}/organizations/{id}/statistics` mendukung days bernilai 1, 7 atau 30. `GET notifications`, `PUT notifications/{id}/read`, `PUT notifications/read-all`. |
+
+Respons 201 menandakan pembuatan. Akses tanpa sesi menghasilkan 401, pelanggaran hak akses 403, objek privat di luar cakupan atau konten tidak tersedia 404. Konflik versi, duplikasi laporan atau transisi ilegal menghasilkan 409. Masukan tidak valid menghasilkan 422 dan pembatasan frekuensi menggunakan 429.

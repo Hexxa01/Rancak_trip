@@ -104,7 +104,7 @@ Tanggal validasi: 2 Desember 2026 (Asia/Jakarta).
 - **Fase 2:** PASS pada gerbang implementasi.
 - **Fase 3:** Gerbang implementasi lulus. Uji layanan peta berkunci dan iOS masih terbuka.
 - **Fase 4:** Gerbang implementasi lulus pada lingkungan pengembangan dan pengujian.
-- **Fase 5:** NOT STARTED.
+- **Fase 5:** Gerbang implementasi lulus. Rincian pengujian tersedia pada catatan Fase 5 di bawah.
 - **Fase 6:** NOT STARTED.
 
 Tidak melanjutkan fase berikutnya tanpa persetujuan pengguna.
@@ -122,3 +122,9 @@ Lihat [serah terima](docs/handoff/PHASE_03.md), [hasil pengujian](docs/test-repo
 Pengelola dapat memproses foto dan video melalui antrean persisten, mengatur galeri draf serta menerbitkan revisi. UMKM dapat mendaftar mandiri, mengelola profil dan produk, melihat statistik serta menyediakan tautan kontak. Tamu dapat membuka katalog pada situs dan Flutter. Moderasi dengan MFA memeriksa ulang akses hingga URL turunan media.
 
 Backend lulus 51 tes dengan 635 asersi. Flutter lulus 33 tes unit/widget dan dua pengujian API langsung. Chromium, pemulihan pekerja, adapter S3 lokal, migrasi dan build Android debug lulus. Uji perangkat fisik, iOS dan konfigurasi storage produksi masih terbuka. Rincian tersedia dalam [laporan pengujian](docs/test-reports/PHASE_04.md) dan [serah terima](docs/handoff/PHASE_04.md).
+
+## Fase 5 — Administrasi dan ekosistem publik
+
+Gerbang implementasi pada 3 Desember 2026 WIB lulus. Ditambahkan ulasan dan rating dengan pencegahan konflik kepentingan, laporan serta moderasi pascapublikasi, pengaduan privat, acara, berita, budaya, FAQ, analitik mitra/platform, administrasi akun, master, notifikasi dan audit. Lima migrasi aditif dijalankan pada pengujian kompatibilitas.
+
+Backend lulus 59 tes dengan 845 asersi. Flutter lulus analisis, 36 tes unit/widget dan dua tes HTTP langsung. Kedua alur Chromium lulus dan APK Android debug berhasil dibangun. Verifikasi perangkat fisik dan persiapan rilis merupakan pekerjaan Fase 6. [Laporan pengujian](docs/test-reports/PHASE_05.md) · [Serah terima](docs/handoff/PHASE_05.md)

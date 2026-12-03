@@ -1,3 +1,4 @@
+import '../ecosystem/ecosystem_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'location_picker.dart';
@@ -155,6 +156,18 @@ class _PartnerState extends ConsumerState<PartnerScreen> {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
+                          action(
+                            'Statistik destinasi',
+                            () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => EcosystemScreen(
+                                  mode: 'statistics',
+                                  orgPath:
+                                      "partner/organizations/${o['id']}/statistics",
+                                ),
+                              ),
+                            ),
+                          ),
                           for (final item in orgs)
                             action(
                               item['name'],
@@ -333,13 +346,48 @@ class _PartnerState extends ConsumerState<PartnerScreen> {
   }
 
   Widget notificationList() => loaded(
-    'notifications',
+    'notifications?page=$page',
     (n) => Column(
       children: [
+        Text("${n['unread']} belum dibaca"),
+        TravelerAction(
+          label: 'Tandai semua dibaca',
+          submit: (_) async {
+            await api.request('notifications/read-all', method: 'PUT');
+            ref.invalidate(_load('notifications?page=$page'));
+          },
+        ),
+        if (page > 1) action('Sebelumnya', () => setState(() => page--)),
+        if (page < n['data']['last_page'])
+          action('Berikutnya', () => setState(() => page++)),
         if (records(n['data']['data']).isEmpty)
           const Text('Belum ada notifikasi.'),
         for (final item in records(n['data']['data']))
           ListTile(
+            onTap: () {
+              final type = item['category'];
+              final admin =
+                  ref.read(accountProvider).value?.role == 'SUPER_ADMIN';
+              final mode = type == 'ticket'
+                  ? (admin ? 'adminTickets' : 'tickets')
+                  : type == 'report'
+                  ? 'reports'
+                  : type == 'case' && admin
+                  ? 'cases'
+                  : null;
+              if (mode != null) {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => EcosystemScreen(
+                      mode: mode,
+                      id: type == 'report'
+                          ? null
+                          : int.tryParse(item['resource_id'].toString()),
+                    ),
+                  ),
+                );
+              }
+            },
             title: Text(item['action']),
             subtitle: Text(
               [
@@ -358,7 +406,7 @@ class _PartnerState extends ConsumerState<PartnerScreen> {
                           'notifications/${item['id']}/read',
                           method: 'PUT',
                         );
-                        ref.invalidate(_load('notifications'));
+                        ref.invalidate(_load('notifications?page=$page'));
                       } catch (e) {
                         if (mounted) {
                           ScaffoldMessenger.of(

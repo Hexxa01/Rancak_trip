@@ -14,6 +14,8 @@ class DestinationResource extends JsonResource
         $detail = $this->relationLoaded('openingHours');
 
         return [
+            'rating_count' => $this->when(isset($this->visible_reviews_count), fn () => (int) $this->visible_reviews_count),
+            'rating_average' => $this->when(isset($this->visible_reviews_count), fn () => $this->visible_reviews_avg_rating === null ? null : round((float) $this->visible_reviews_avg_rating, 2)),
             'indicative_price_idr' => $this->indicative_price_idr,
             'id' => $this->id, 'name' => $this->name, 'slug' => $this->slug, 'summary' => $this->summary,
             'is_demo' => $this->is_demo, 'publication_status' => $this->publication_status,
