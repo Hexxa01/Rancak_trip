@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\BusinessEntry;
 use App\Models\Destination;
+use App\Models\EditorialEntry;
 use App\Models\MediaAsset;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -11,10 +12,10 @@ use Illuminate\Validation\ValidationException;
 
 class MediaGallery
 {
-    public static function validateFor(Destination|BusinessEntry $parent, array $gallery, bool $publish): array
+    public static function validateFor(Destination|BusinessEntry|EditorialEntry $parent, array $gallery, bool $publish): array
     {
         Validator::make(['gallery' => $gallery], ['gallery' => 'array|list|max:30', 'gallery.*' => 'array:id,caption,alt,cover', 'gallery.*.id' => 'required|uuid|distinct', 'gallery.*.caption' => 'nullable|string|max:400', 'gallery.*.alt' => 'nullable|string|max:200', 'gallery.*.cover' => 'sometimes|boolean'])->validate();
-        $col = $parent instanceof Destination ? 'destination_id' : 'business_entry_id';
+        $col = $parent instanceof EditorialEntry ? 'editorial_entry_id' : ($parent instanceof Destination ? 'destination_id' : 'business_entry_id');
         $ids = array_column($gallery, 'id');
         $q = MediaAsset::where($col, $parent->id)->where('organization_id', $parent->organization_id)->whereIn('id', $ids);
         if ($publish) {
@@ -68,7 +69,11 @@ class MediaGallery
         if ($asset->status !== 'ready' || $asset->moderation_reason !== null) {
             return false;
         }
-        $gallery = $asset->destination_id ? Destination::published()->find($asset->destination_id)?->published_gallery : (BusinessEntry::visible()->find($asset->business_entry_id)?->published['gallery'] ?? []);
+        if ($asset->editorial_entry_id) {
+            $gallery = EditorialEntry::visible()->find($asset->editorial_entry_id)?->published['gallery'] ?? [];
+        } else {
+            $gallery = $asset->destination_id ? Destination::published()->find($asset->destination_id)?->published_gallery : (BusinessEntry::visible()->find($asset->business_entry_id)?->published['gallery'] ?? []);
+        }
 
         return in_array($asset->id, array_column($gallery ?? [], 'id'), true);
     }

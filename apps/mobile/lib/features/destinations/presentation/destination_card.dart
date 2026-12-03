@@ -44,6 +44,11 @@ class DestinationCard extends StatelessWidget {
               ),
               const SizedBox(height: RancakSpace.sm),
               Text(d.summary),
+              Text(
+                d.ratingCount == 0
+                    ? 'Belum ada ulasan.'
+                    : '${d.ratingAverage} / 5 · ${d.ratingCount} ulasan',
+              ),
               const SizedBox(height: RancakSpace.md),
               OperationalStatus(d.status),
             ],

@@ -31,6 +31,7 @@ class TestTraveler {
           if (path != 'auth/login' &&
               path != 'regions' &&
               !path.startsWith('businesses') &&
+              !path.startsWith('editorial/') &&
               headers['Authorization'] != 'Bearer unit-session') {
             handler.reject(
               DioException(
@@ -118,6 +119,54 @@ class TestTraveler {
                 'gallery': <Json>[],
               },
               'contact': {'telephone': '08110000000'},
+            },
+            ('GET', 'editorial/news?page=1') => {
+              'data': [
+                {'id': 4, 'title': 'Berita DEMO', 'category': 'Informasi'},
+              ],
+              'last_page': 1,
+            },
+            ('GET', 'editorial/news/4') => {
+              'data': {
+                'title': 'Berita DEMO',
+                'body': 'Isi berita untuk pengunjung',
+                'author': 'Redaksi',
+              },
+            },
+            ('GET', 'me/tickets?page=1') => {
+              'data': [
+                {'id': 5, 'subject': 'Permintaan pribadi', 'status': 'open'},
+              ],
+              'last_page': 1,
+            },
+            ('GET', 'me/tickets/5') => {
+              'data': {
+                'id': 5,
+                'subject': 'Permintaan pribadi',
+                'number': 'T-5',
+                'description': 'Isi pengaduan pribadi',
+                'status': 'open',
+              },
+              'updates': [],
+            },
+            ('GET', 'administration/cases?page=1') => {
+              'data': [
+                {
+                  'id': 9,
+                  'resource_type': 'review',
+                  'resource_id': '8',
+                  'status': 'open',
+                },
+              ],
+              'last_page': 1,
+            },
+            ('GET', 'administration/cases/9') => {
+              'data': {'status': 'open'},
+              'reports': {
+                'data': [
+                  {'description': 'Laporan pengujian'},
+                ],
+              },
             },
             ('GET', 'auth/me') => {'data': account},
             ('GET', 'me/favorites/1') => {
@@ -215,6 +264,33 @@ Future<void> tap(WidgetTester tester, String text) async {
 }
 
 void main() {
+  testWidgets('Tamu membaca berita dari daftar hingga detail', (tester) async {
+    await launch(tester, TestTraveler(), '/informasi');
+    expect(find.text('Kasus moderasi'), findsNothing);
+    await tap(tester, 'Berita pariwisata');
+    await tap(tester, 'Berita DEMO');
+    expect(find.text('Isi berita untuk pengunjung'), findsOneWidget);
+  });
+  testWidgets('Wisatawan membuka pengaduan pribadi', (tester) async {
+    await launch(tester, TestTraveler(), '/informasi', signedIn: true);
+    await tap(tester, 'Pengaduan saya');
+    await tap(tester, 'Permintaan pribadi');
+    expect(find.text('Isi pengaduan pribadi'), findsOneWidget);
+  });
+  testWidgets('Super Admin membaca laporan pada kasus moderasi', (
+    tester,
+  ) async {
+    await launch(
+      tester,
+      TestTraveler()..role = 'SUPER_ADMIN',
+      '/informasi',
+      signedIn: true,
+    );
+    await tap(tester, 'Kasus moderasi');
+    await tap(tester, 'review #8');
+    expect(find.text('Laporan pengujian'), findsOneWidget);
+    expect(find.text('Sembunyikan'), findsOneWidget);
+  });
   testWidgets('Tamu membuka katalog dan detail usaha pada layar ponsel', (
     tester,
   ) async {

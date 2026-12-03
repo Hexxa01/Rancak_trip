@@ -15,3 +15,11 @@ Lihat [serah terima Fase 3](docs/handoff/PHASE_03.md).
 - Pustaka aset berada dalam cakupan organisasi dan satu induk. Posisi, teks alternatif dan sampul disimpan per revisi agar perubahan draf tidak memengaruhi galeri publik.
 - Gunakan Laravel Filesystem dengan disk lokal privat pada pengembangan dan adapter S3 untuk storage kompatibel. Antrean PostgreSQL dan FFmpeg memproses turunan. Berkas sumber selalu privat.
 - Profil dan produk memakai satu model entri berversi dengan jenis eksplisit dan pemeriksaan visibilitas induk. Kontak eksternal dan harga bersifat informatif. Onboarding serta publikasi UMKM dilakukan mandiri. Moderasi pascapublikasi memerlukan MFA, alasan dan audit.
+
+## Keputusan Fase 5
+
+- Pemilik dan anggota aktif Pokdarwis dilarang mengulas destinasi organisasi sendiri. Pemeriksaan memakai afiliasi pada server meskipun peran aktif adalah Wisatawan.
+- Ulasan diterbitkan langsung dan kunjungan tidak diberi label terverifikasi. Pengaduan bersifat privat. Laporan memicu pemeriksaan pascapublikasi. Visibilitas berubah melalui tindakan yang berwenang.
+- Super Admin harus memakai MFA aktif. Dasbor mendukung penangguhan dan pemulihan grant yang sebelumnya aktif. Akun sendiri dan akun dengan grant Super Admin dilindungi dari perubahan melalui panel tersebut.
+- Acara, berita, budaya dan FAQ berbagi penyimpanan revisi. Tampilan dan validasi dibedakan menurut jenis. Jadwal lokal menggunakan Asia/Jakarta.
+- Analitik menghitung kejadian aktual. Nilai tayangan dapat menghitung kunjungan berulang. Harga dan klik kontak bersifat informatif.

@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "API Rancak Trip",
-    "version": "0.4.0",
-    "description": "Wisata Sumatera Barat, katalog mandiri UMKM serta galeri foto dan video terbit."
+    "version": "0.5.0",
+    "description": "Informasi wisata Sumatera Barat, publikasi mandiri, ulasan wisatawan, moderasi, bantuan dan analitik."
   },
   "servers": [
     {
@@ -273,6 +273,16 @@
               "minimum": 0
             },
             "in": "query"
+          },
+          {
+            "name": "min_rating",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            }
           }
         ],
         "responses": {
@@ -1701,6 +1711,16 @@
               "minimum": 1,
               "maximum": 50
             }
+          },
+          {
+            "name": "min_rating",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            }
           }
         ]
       }
@@ -2994,6 +3014,14 @@
               "type": "integer",
               "minimum": 1
             }
+          },
+          {
+            "name": "restricted",
+            "schema": {
+              "type": "boolean"
+            },
+            "required": false,
+            "in": "query"
           }
         ],
         "responses": {
@@ -3389,6 +3417,46 @@
               "type": "integer",
               "minimum": 1
             }
+          },
+          {
+            "name": "category_id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "organization_id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "publication_status",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "operation_status",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "restricted",
+            "schema": {
+              "type": "boolean"
+            },
+            "required": false,
+            "in": "query"
           }
         ],
         "responses": {
@@ -3894,7 +3962,42 @@
                         "data": {
                           "type": "array",
                           "items": {
-                            "type": "object"
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "action": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "read_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "category": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "resource_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "reason": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
                           }
                         }
                       }
@@ -5375,6 +5478,70 @@
                 "entries"
               ]
             }
+          },
+          {
+            "name": "organization_id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "region_id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "restricted",
+            "schema": {
+              "type": "boolean"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "status",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "kind",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "category",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "target",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "in": "query"
+          },
+          {
+            "name": "page",
+            "schema": {
+              "type": "integer"
+            },
+            "required": false,
+            "in": "query"
           }
         ],
         "security": [
@@ -5524,6 +5691,4333 @@
           }
         }
       }
+    },
+    "/destinations/{destination}/reviews": {
+      "get": {
+        "summary": "Ulasan yang terlihat pada destinasi terbit",
+        "parameters": [
+          {
+            "name": "destination",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ulasan yang terlihat pada destinasi terbit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DestinationReview"
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        }
+      }
+    },
+    "/me/reviews": {
+      "get": {
+        "summary": "Riwayat ulasan wisatawan aktif",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Riwayat ulasan wisatawan aktif",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DestinationReview"
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/me/destinations/{destination}/review": {
+      "get": {
+        "summary": "Ulasan sendiri untuk destinasi",
+        "parameters": [
+          {
+            "name": "destination",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ulasan sendiri untuk destinasi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/DestinationReview"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Simpan ulasan sendiri",
+        "parameters": [
+          {
+            "name": "destination",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Simpan ulasan sendiri",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DestinationReview"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          },
+          "201": {
+            "description": "Simpan ulasan sendiri",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DestinationReview"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "body": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "rating",
+                  "body"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hapus ulasan sendiri",
+        "parameters": [
+          {
+            "name": "destination",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Hapus ulasan sendiri"
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/me/reports": {
+      "get": {
+        "summary": "Laporan saya beserta penyelesaian",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Laporan saya beserta penyelesaian",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "resource_type": {
+                            "type": "string",
+                            "enum": [
+                              "destination",
+                              "profile",
+                              "product",
+                              "media",
+                              "review",
+                              "event",
+                              "news",
+                              "culture"
+                            ]
+                          },
+                          "resource_id": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string",
+                            "enum": [
+                              "informasi",
+                              "spam",
+                              "tidak_pantas",
+                              "penyamaran",
+                              "hak_cipta",
+                              "duplikat",
+                              "kontak",
+                              "berbahaya",
+                              "lainnya"
+                            ]
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Laporkan konten yang terlihat",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Laporkan konten yang terlihat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resource_type": {
+                    "type": "string",
+                    "enum": [
+                      "destination",
+                      "profile",
+                      "product",
+                      "media",
+                      "review",
+                      "event",
+                      "news",
+                      "culture"
+                    ]
+                  },
+                  "resource_id": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "informasi",
+                      "spam",
+                      "tidak_pantas",
+                      "penyamaran",
+                      "hak_cipta",
+                      "duplikat",
+                      "kontak",
+                      "berbahaya",
+                      "lainnya"
+                    ]
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "resource_type",
+                  "resource_id",
+                  "category",
+                  "description"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/tickets": {
+      "get": {
+        "summary": "Daftar pengaduan sesuai kewenangan",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar pengaduan sesuai kewenangan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SupportTicket"
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Buat pengaduan pribadi",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Buat pengaduan pribadi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SupportTicket"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "subject",
+                  "category",
+                  "description"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/tickets/{id}": {
+      "get": {
+        "summary": "Detail dan histori pengaduan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detail dan histori pengaduan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SupportTicket"
+                    },
+                    "updates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/me/tickets/{id}/updates": {
+      "post": {
+        "summary": "Catat tanggapan dan transisi yang diizinkan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Catat tanggapan dan transisi yang diizinkan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SupportTicket"
+                    },
+                    "updates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "message",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/tickets": {
+      "get": {
+        "summary": "Daftar pengaduan sesuai kewenangan",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar pengaduan sesuai kewenangan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SupportTicket"
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/administration/tickets/{id}": {
+      "get": {
+        "summary": "Detail dan histori pengaduan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detail dan histori pengaduan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SupportTicket"
+                    },
+                    "updates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/administration/tickets/{id}/updates": {
+      "post": {
+        "summary": "Catat tanggapan dan transisi yang diizinkan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Catat tanggapan dan transisi yang diizinkan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SupportTicket"
+                    },
+                    "updates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "internal": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "message",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/cases": {
+      "get": {
+        "summary": "Daftar kasus moderasi",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar kasus moderasi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ModerationCase"
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Catat temuan Super Admin",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Catat temuan Super Admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resource_type": {
+                    "type": "string",
+                    "enum": [
+                      "destination",
+                      "profile",
+                      "product",
+                      "media",
+                      "review",
+                      "event",
+                      "news",
+                      "culture"
+                    ]
+                  },
+                  "resource_id": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "informasi",
+                      "spam",
+                      "tidak_pantas",
+                      "penyamaran",
+                      "hak_cipta",
+                      "duplikat",
+                      "kontak",
+                      "berbahaya",
+                      "lainnya"
+                    ]
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "resource_type",
+                  "resource_id",
+                  "category",
+                  "description"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/cases/{id}": {
+      "get": {
+        "summary": "Kasus dengan laporan dan histori",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kasus dengan laporan dan histori",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ModerationCase"
+                    },
+                    "reports": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "last_page": {
+                          "type": "integer"
+                        },
+                        "current_page": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "history": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/administration/cases/{id}/inspect": {
+      "post": {
+        "summary": "Tindakan kasus inspect",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tindakan kasus inspect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ModerationCase"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/cases/{id}/note": {
+      "post": {
+        "summary": "Tindakan kasus note",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tindakan kasus note",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ModerationCase"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/cases/{id}/hide": {
+      "post": {
+        "summary": "Tindakan kasus hide",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tindakan kasus hide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ModerationCase"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/cases/{id}/restore": {
+      "post": {
+        "summary": "Tindakan kasus restore",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tindakan kasus restore",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ModerationCase"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/cases/{id}/resolve": {
+      "post": {
+        "summary": "Tindakan kasus resolve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tindakan kasus resolve",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ModerationCase"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/cases/{id}/dismiss": {
+      "post": {
+        "summary": "Tindakan kasus dismiss",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tindakan kasus dismiss",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ModerationCase"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/reviews": {
+      "get": {
+        "summary": "Pemeriksaan ulasan",
+        "parameters": [
+          {
+            "name": "destination_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "rating",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "restricted",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pemeriksaan ulasan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/editorial/{kind}": {
+      "get": {
+        "summary": "Daftar publikasi yang terlihat",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "region_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "upcoming",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar publikasi yang terlihat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EditorialPublication"
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        }
+      }
+    },
+    "/editorial/{kind}/{id}": {
+      "get": {
+        "summary": "Baca publikasi",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Baca publikasi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EditorialPublication"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        }
+      }
+    },
+    "/administration/editorial/{kind}": {
+      "get": {
+        "summary": "Kelola publikasi termasuk draf",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kelola publikasi termasuk draf",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "version": {
+                            "type": "integer"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "event",
+                              "news",
+                              "culture",
+                              "faq"
+                            ]
+                          },
+                          "draft": {
+                            "$ref": "#/components/schemas/EditorialContent"
+                          },
+                          "published": {
+                            "anyOf": [
+                              {
+                                "$ref": "#/components/schemas/EditorialContent"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Buat draf",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Buat draf",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "event",
+                            "news",
+                            "culture",
+                            "faq"
+                          ]
+                        },
+                        "draft": {
+                          "$ref": "#/components/schemas/EditorialContent"
+                        },
+                        "published": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/EditorialContent"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/editorial/{kind}/{id}": {
+      "get": {
+        "summary": "Draf, versi terbit dan histori",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Draf, versi terbit dan histori",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "event",
+                            "news",
+                            "culture",
+                            "faq"
+                          ]
+                        },
+                        "draft": {
+                          "$ref": "#/components/schemas/EditorialContent"
+                        },
+                        "published": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/EditorialContent"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "history": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/administration/editorial/{kind}/{id}/draft": {
+      "post": {
+        "summary": "Simpan perubahan publikasi draft",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Simpan perubahan publikasi draft",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "event",
+                            "news",
+                            "culture",
+                            "faq"
+                          ]
+                        },
+                        "draft": {
+                          "$ref": "#/components/schemas/EditorialContent"
+                        },
+                        "published": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/EditorialContent"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer"
+                  },
+                  "content": {
+                    "$ref": "#/components/schemas/EditorialContent"
+                  }
+                },
+                "required": [
+                  "version",
+                  "content"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/editorial/{kind}/{id}/publish": {
+      "post": {
+        "summary": "Simpan perubahan publikasi publish",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Simpan perubahan publikasi publish",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "event",
+                            "news",
+                            "culture",
+                            "faq"
+                          ]
+                        },
+                        "draft": {
+                          "$ref": "#/components/schemas/EditorialContent"
+                        },
+                        "published": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/EditorialContent"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/editorial/{kind}/{id}/archive": {
+      "post": {
+        "summary": "Simpan perubahan publikasi archive",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Simpan perubahan publikasi archive",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "event",
+                            "news",
+                            "culture",
+                            "faq"
+                          ]
+                        },
+                        "draft": {
+                          "$ref": "#/components/schemas/EditorialContent"
+                        },
+                        "published": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/EditorialContent"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/editorial-categories/{kind}": {
+      "get": {
+        "summary": "Kategori publikasi sesuai akses",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kategori publikasi sesuai akses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        }
+      }
+    },
+    "/administration/editorial-categories/{kind}": {
+      "get": {
+        "summary": "Kategori publikasi sesuai akses",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kategori publikasi sesuai akses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Simpan kategori editorial",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Simpan kategori editorial",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "position": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "active",
+                  "position",
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/editorial-categories/{kind}/{id}": {
+      "post": {
+        "summary": "Simpan kategori editorial",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "news",
+                "culture",
+                "faq"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Simpan kategori editorial",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "position": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "active",
+                  "position",
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/help/contact": {
+      "get": {
+        "summary": "Alamat bantuan yang dipublikasikan",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Alamat bantuan yang dipublikasikan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "support_email": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        }
+      }
+    },
+    "/administration/users": {
+      "get": {
+        "summary": "Pencarian akun",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "active",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pencarian akun",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/administration/users/{id}": {
+      "get": {
+        "summary": "Detail akun dan keanggotaan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detail akun dan keanggotaan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object"
+                    },
+                    "grants": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "memberships": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/administration/users/{id}/suspend": {
+      "post": {
+        "summary": "Administrasi akun suspend",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Administrasi akun suspend"
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/users/{id}/restore": {
+      "post": {
+        "summary": "Administrasi akun restore",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Administrasi akun restore"
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/users/{id}/revoke": {
+      "post": {
+        "summary": "Administrasi akun revoke",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Administrasi akun revoke"
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/users/{id}/role-suspend": {
+      "post": {
+        "summary": "Administrasi akun role-suspend",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Administrasi akun role-suspend"
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  },
+                  "grant_id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "reason",
+                  "grant_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/users/{id}/role-restore": {
+      "post": {
+        "summary": "Administrasi akun role-restore",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Administrasi akun role-restore"
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  },
+                  "grant_id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "reason",
+                  "grant_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/master/{type}": {
+      "get": {
+        "summary": "Daftar dan jumlah penggunaan master",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "categories",
+                "facilities"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar dan jumlah penggunaan master",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Simpan master tanpa menghapus riwayat",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "categories",
+                "facilities"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Simpan master tanpa menghapus riwayat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "position": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "active",
+                  "position",
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/master/{type}/{id}": {
+      "post": {
+        "summary": "Simpan master tanpa menghapus riwayat",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "categories",
+                "facilities"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Simpan master tanpa menghapus riwayat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "position": {
+                    "type": "integer"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "active",
+                  "position",
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/settings": {
+      "get": {
+        "summary": "Pengaturan kontak",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Pengaturan kontak",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Perbarui alamat bantuan",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Perbarui alamat bantuan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "support_email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "support_email",
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/administration/audit": {
+      "get": {
+        "summary": "Baca audit aktivitas dan keamanan",
+        "parameters": [
+          {
+            "name": "actor_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resource_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "outcome",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Baca audit aktivitas dan keamanan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/administration/overview": {
+      "get": {
+        "summary": "Ringkasan platform dan tren aktivitas",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "region_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ringkasan platform dan tren aktivitas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/partner/organizations/{organization}/statistics": {
+      "get": {
+        "summary": "Statistik organisasi aktif",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Statistik organisasi aktif",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/umkm/organizations/{organization}/statistics": {
+      "get": {
+        "summary": "Statistik organisasi aktif",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Statistik organisasi aktif",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/administration/editorial-media/{id}": {
+      "get": {
+        "summary": "Daftar media draf editorial",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar media draf editorial",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MediaAsset"
+                      }
+                    },
+                    "current_page": {
+                      "type": "integer"
+                    },
+                    "last_page": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Persiapkan unggahan editorial",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Persiapkan unggahan editorial",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MediaAsset"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          },
+          "409": {
+            "description": "Konflik versi, duplikasi, atau transisi status."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "jpg",
+                      "jpeg",
+                      "png",
+                      "webp",
+                      "mp4"
+                    ]
+                  },
+                  "bytes": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "request_id",
+                  "format",
+                  "bytes"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/moderation/catalog/{resource}/{id}": {
+      "get": {
+        "summary": "Detail katalog untuk moderasi",
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "assets",
+                "entries"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detail katalog untuk moderasi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/moderation/catalog/assets/{asset}/preview/{variant}": {
+      "get": {
+        "summary": "Pratinjau turunan siap untuk pemeriksa",
+        "parameters": [
+          {
+            "name": "asset",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "variant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "content",
+                "thumbnail"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pratinjau turunan siap untuk pemeriksa",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
+    },
+    "/notifications/read-all": {
+      "put": {
+        "summary": "Tandai semua notifikasi dalam cakupan aktif sebagai dibaca",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Tandai semua notifikasi dalam cakupan aktif sebagai dibaca"
+          },
+          "401": {
+            "description": "Sesi berakhir atau belum masuk."
+          },
+          "403": {
+            "description": "Hak akses tidak mencukupi. Administrasi memerlukan peran aktif Super Admin dan MFA."
+          },
+          "404": {
+            "description": "Sumber daya tidak tersedia dalam cakupan akses."
+          },
+          "422": {
+            "description": "Masukan tidak valid."
+          }
+        },
+        "security": [
+          {
+            "BearerSession": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -5665,6 +10159,15 @@
               "null"
             ],
             "minimum": 0
+          },
+          "rating_average": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rating_count": {
+            "type": "integer"
           }
         }
       },
@@ -5736,7 +10239,18 @@
               }
             }
           }
-        ]
+        ],
+        "properties": {
+          "rating_average": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rating_count": {
+            "type": "integer"
+          }
+        }
       },
       "OpeningHour": {
         "type": "object",
@@ -6770,6 +11284,260 @@
                 "type": "null"
               }
             ]
+          }
+        }
+      },
+      "DestinationReview": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "destination_id": {
+            "type": "integer"
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "body": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "edited_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "author_name": {
+            "type": "string",
+            "description": "Nama tampilan pada daftar publik."
+          }
+        }
+      },
+      "SupportTicket": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "number": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "awaiting_user",
+              "resolved",
+              "closed"
+            ]
+          }
+        }
+      },
+      "ModerationCase": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "resource_type": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "under_review",
+              "resolved",
+              "dismissed"
+            ]
+          }
+        }
+      },
+      "EditorialContent": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "gallery": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GalleryItem"
+            }
+          },
+          "start_at": {
+            "type": "string"
+          },
+          "end_at": {
+            "type": "string"
+          },
+          "venue": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "organizer": {
+            "type": "string"
+          },
+          "event_status": {
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "postponed",
+              "cancelled",
+              "completed"
+            ]
+          },
+          "region_id": {
+            "type": "integer"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "maps_url": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer"
+          }
+        }
+      },
+      "EditorialPublication": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "gallery": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublishedGalleryItem"
+            }
+          },
+          "start_at": {
+            "type": "string"
+          },
+          "end_at": {
+            "type": "string"
+          },
+          "venue": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "organizer": {
+            "type": "string"
+          },
+          "event_status": {
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "postponed",
+              "cancelled",
+              "completed"
+            ]
+          },
+          "region_id": {
+            "type": "integer"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "maps_url": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "event",
+              "news",
+              "culture",
+              "faq"
+            ]
+          },
+          "published_at": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
           }
         }
       }

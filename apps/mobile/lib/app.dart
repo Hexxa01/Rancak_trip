@@ -1,3 +1,4 @@
+import 'features/ecosystem/ecosystem_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -68,6 +69,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             region: s.uri.queryParameters['region_id'],
           ),
         ),
+      GoRoute(path: '/informasi', builder: (_, _) => const EcosystemScreen()),
+      GoRoute(
+        path: '/ulasan/:id',
+        builder: (_, s) => EcosystemScreen(
+          mode: 'reviews',
+          id: int.tryParse(s.pathParameters['id']!),
+        ),
+      ),
       GoRoute(path: '/profil', builder: (_, _) => const ProfileScreen()),
       GoRoute(
         path: '/favorit',

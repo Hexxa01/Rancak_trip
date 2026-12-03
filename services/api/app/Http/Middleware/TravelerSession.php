@@ -37,7 +37,12 @@ class TravelerSession
         }
 
         $request->attributes->set('active_role', $role);
-        abort_if($required !== null && $role !== $required, 403);
+        if ($required !== null && $role !== $required) {
+            if ($required === 'SUPER_ADMIN') {
+                TravelerAccess::audit($user, 'akses_admin_ditolak');
+            }
+            abort(403);
+        }
 
         $response = $next($request);
         $response->headers->set('Cache-Control', 'no-store, private');

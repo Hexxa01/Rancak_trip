@@ -31,5 +31,7 @@ Route::middleware('traveler.session:SUPER_ADMIN')->prefix('moderation/catalog')-
     Route::get('organizations/{organization}/analytics', [BusinessController::class, 'adminAnalytics'])->whereNumber('organization');
     $controller = ModerationController::class;
     Route::get('{resource}', [$controller, 'catalogIndex'])->whereIn('resource', ['assets', 'entries']);
+    Route::get('assets/{asset}/preview/{variant}', [MediaController::class, 'adminPreview'])->whereUuid('asset')->whereIn('variant', ['thumbnail', 'content']);
+    Route::get('{resource}/{id}', [$controller, 'catalogDetail'])->whereIn('resource', ['assets', 'entries']);
     Route::post('{resource}/{id}/{action}', [$controller, 'catalogAction'])->whereIn('resource', ['assets', 'entries'])->whereIn('action', ['restrict', 'restore']);
 });

@@ -25,6 +25,21 @@ class Destination extends Model
         return $query->where('publication_status', 'PUBLISHED')->whereNotNull('published_version')->whereNull('moderation_reason')->whereHas('organization', fn (Builder $q) => $q->whereIn('verification_status', ['ACTIVE', 'APPROVED']));
     }
 
+    public function visibleReviews(): HasMany
+    {
+        return $this->hasMany(DestinationReview::class)->whereNull('moderation_reason');
+    }
+
+    public function scopeWithRatings(Builder $query, ?float $minimum = null): Builder
+    {
+        $query->withCount('visibleReviews')->withAvg('visibleReviews', 'rating');
+        if ($minimum !== null) {
+            $query->whereIn('destinations.id', DestinationReview::query()->select('destination_id')->whereNull('moderation_reason')->groupBy('destination_id')->havingRaw('AVG(rating) >= ?', [$minimum]));
+        }
+
+        return $query;
+    }
+
     public function region(): BelongsTo
     {
         return $this->belongsTo(Region::class);

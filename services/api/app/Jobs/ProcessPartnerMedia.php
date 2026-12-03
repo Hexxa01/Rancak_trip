@@ -124,8 +124,8 @@ class ProcessPartnerMedia implements ShouldQueue
 
     private function notify(MediaAsset $asset, string $event): void
     {
-        $id = DB::table('partner_events')->insertGetId(['actor_id' => $asset->user_id, 'organization_id' => $asset->organization_id, 'destination_id' => $asset->destination_id, 'active_role' => $asset->destination_id ? 'POKDARWIS' : 'UMKM', 'action' => $event, 'details' => json_encode(['asset' => $asset->id, 'outcome' => $event === 'media_siap' ? 'success' : 'failed'])]);
-        DB::table('partner_notifications')->insert(['user_id' => $asset->user_id, 'event_id' => $id]);
+        $id = DB::table('partner_events')->insertGetId(['actor_id' => $asset->user_id, 'organization_id' => $asset->organization_id, 'destination_id' => $asset->destination_id, 'active_role' => $asset->editorial_entry_id ? 'SUPER_ADMIN' : ($asset->destination_id ? 'POKDARWIS' : 'UMKM'), 'action' => $event, 'details' => json_encode(['asset' => $asset->id, 'outcome' => $event === 'media_siap' ? 'success' : 'failed'])]);
+        DB::table('partner_notifications')->insert(['user_id' => $asset->user_id, 'event_id' => $id, 'target_role' => $asset->editorial_entry_id ? 'SUPER_ADMIN' : null]);
     }
 
     public function failed(?\Throwable $e): void

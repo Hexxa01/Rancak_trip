@@ -74,6 +74,42 @@ void main() {
         ))['data'],
       );
       final destination = choices.first['id'];
+      final reviewPath = 'me/destinations/$destination/review';
+      await api.request(
+        reviewPath,
+        method: 'PUT',
+        body: {'rating': 4, 'body': 'DEMO ulasan Flutter $id'},
+      );
+      final own = records((await api.request('me/reviews'))['data']).single;
+      expect(own['rating'], 4);
+      final report = (await api.request(
+        'me/reports',
+        method: 'POST',
+        body: {
+          'resource_type': 'destination',
+          'resource_id': '$destination',
+          'category': 'informasi',
+          'description': 'DEMO pengujian laporan',
+        },
+      ))['data'];
+      expect(
+        records((await api.request('me/reports'))['data']).single['id'],
+        report['id'],
+      );
+      final ticket = (await api.request(
+        'me/tickets',
+        method: 'POST',
+        body: {
+          'category': 'teknis',
+          'subject': 'DEMO Flutter',
+          'description': 'Pengujian pengaduan',
+        },
+      ))['data'];
+      expect(
+        (await api.request("me/tickets/${ticket['id']}"))['data']['status'],
+        'open',
+      );
+      await api.request(reviewPath, method: 'DELETE');
       await api.request('me/favorites/$destination', method: 'PUT');
       expect(
         records((await api.request('me/favorites'))['data']).single['id'],

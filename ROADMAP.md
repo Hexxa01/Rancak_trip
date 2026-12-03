@@ -11,4 +11,4 @@
 
 Setiap fase memerlukan permintaan tersendiri. Akun mitra yang memenuhi persyaratan dapat menerbitkan konten sendiri. Penangguhan organisasi dan pembatasan konten tetap berlaku setelah perubahan pemilik.
 
-Rincian implementasi media dan katalog UMKM terdapat pada [serah terima Fase 4](docs/handoff/PHASE_04.md). Status pengujian dicatat terpisah dari publikasi Git. Fase 5 dan 6 tetap terjadwal.
+Rincian implementasi media dan katalog UMKM terdapat pada [serah terima Fase 4](docs/handoff/PHASE_04.md). Status pengujian dicatat terpisah dari publikasi Git. Implementasi dan hasil pengujian Fase 5 dicatat pada [laporan ekosistem publik](docs/test-reports/PHASE_05.md). Fase 6 tetap terjadwal.

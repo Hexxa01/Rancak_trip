@@ -174,11 +174,16 @@ class AccountScreen extends ConsumerWidget {
                   ),
                 );
               }
+              final reviewId = int.tryParse(
+                GoRouterState.of(context).uri.queryParameters['ulasan'] ?? '',
+              );
               context.go(
                 forgot
                     ? '/akun/reset-password'
                     : reset
                     ? '/akun/login'
+                    : mode == 'login' && reviewId != null && reviewId > 0
+                    ? '/ulasan/$reviewId'
                     : '/profil',
               );
             },

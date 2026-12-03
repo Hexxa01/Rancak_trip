@@ -63,3 +63,31 @@ erDiagram
 | business_activity | Baris aktivitas view, telephone atau whatsapp per entri dan waktu. Tanpa nomor telepon pengunjung. |
 
 Migrasi `2026_12_04_000001_create_media_and_catalog` mempertahankan ID dan data lama. Rollback otomatis diblokir untuk menjaga histori. Gunakan cadangan terverifikasi untuk pemulihan.
+
+## Ekosistem publik dan administrasi Fase 5
+
+Lima migrasi berawalan `2026_12_05` dijalankan berurutan pada PostgreSQL. Migrasi menambah struktur dan mempertahankan ID destinasi, organisasi, media, akun, favorit serta perjalanan lama. Pengembalian yang memerlukan penghapusan data harus melalui pemulihan cadangan yang disetujui.
+
+```mermaid
+erDiagram
+    users ||--o{ destination_reviews : menulis
+    destinations ||--o{ destination_reviews : diulas
+    users ||--o{ content_reports : melaporkan
+    moderation_cases ||--o{ content_reports : menghimpun
+    users ||--o{ support_tickets : mengajukan
+    support_tickets ||--o{ ticket_updates : memiliki
+    users ||--o{ editorial_entries : menyunting
+    editorial_entries ||--o{ editorial_revisions : menyimpan
+    editorial_entries ||--o{ editorial_views : dibaca
+    editorial_entries o|--o{ media_assets : menggunakan
+    partner_events ||--o{ partner_notifications : memberitahu
+```
+
+| Migrasi | Data dan integritas |
+|---|---|
+| 000001 | `destination_reviews` memiliki FK pengguna dan destinasi, satu pasangan unik untuk seluruh riwayat, batas rating 1–5, waktu edit, hapus logis, alasan moderasi dan indeks parsial ulasan terlihat. |
+| 000002 | `moderation_cases` menyimpan jenis serta ID objek lintas tabel, status, pemeriksa dan hasil. Server memeriksa objek sesuai jenis. Indeks unik parsial membatasi satu kasus aktif per objek. `content_reports` memiliki FK kasus dan pelapor serta keunikan per pasangan. `support_tickets` memiliki nomor UUID unik, pemilik dan status. `ticket_updates` merekam pelaku, tanggapan dan penanda internal. |
+| 000002 | `editorial_entries` menyimpan jenis, slug unik, draf JSONB, salinan terbit, versi dan waktu publikasi. `editorial_revisions` memiliki pasangan konten-versi unik. Peristiwa platform dapat terjadi tanpa organisasi. Notifikasi dapat dibatasi per peran. |
+| 000003 | `platform_settings` menyimpan kontak bantuan. `editorial_views` menghubungkan tayangan dengan artikel dan waktu. Kategori destinasi serta fasilitas memperoleh status aktif dan urutan. Grant menyimpan status sebelum penangguhan dan peristiwa mendukung ID korelasi. |
+| 000004 | Media dapat memiliki induk editorial. Kendala basis data mewajibkan tepat satu induk dan mempertahankan cakupan organisasi pada media mitra. |
+| 000005 | `editorial_categories` menyimpan kode stabil per jenis, label, urutan dan keaktifan. Migrasi mengisi kategori yang sudah dipakai dengan membaca versi draf serta terbit. |
